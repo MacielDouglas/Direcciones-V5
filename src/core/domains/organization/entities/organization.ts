@@ -49,7 +49,7 @@ export class Organization extends Entity<OrganizationProps> {
     this.props.name = name;
   }
 
-  public updateLogo(logo: string): void {
+  public updateLogo(logo: string | null): void {
     this.props.logo = logo;
   }
 }

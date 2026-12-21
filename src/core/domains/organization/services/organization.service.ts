@@ -1,4 +1,4 @@
-import type { Organization } from "../entities/organization";
+import { Organization, type OrganizationProps } from "../entities/organization";
 import type { OrganizationRepository } from "../repositories/organization.repository";
 
 export class OrganizationService {
@@ -18,5 +18,29 @@ export class OrganizationService {
 
   async getAllOrganizations(): Promise<Organization[]> {
     return this.organizationRepository.findAll();
+  }
+
+  async createOrganization(
+    props: Omit<OrganizationProps, "id" | "createdAt">,
+  ): Promise<Organization> {
+    const organization = Organization.create({
+      ...props,
+      id: crypto.randomUUID(),
+      createdAt: new Date(),
+    });
+    return this.organizationRepository.save(organization);
+  }
+
+  async updateOrganization(
+    id: string,
+    data: Partial<Pick<OrganizationProps, "name" | "slug" | "logo" | "metadata">>,
+  ): Promise<Organization | null> {
+    const existing = await this.organizationRepository.findById(id);
+    if (!existing) return null;
+
+    if (data.name) existing.updateName(data.name);
+    if (data.logo !== undefined) existing.updateLogo(data.logo);
+
+    return this.organizationRepository.save(existing);
   }
 }
