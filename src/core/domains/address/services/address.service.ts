@@ -24,6 +24,10 @@ export class AddressService {
     return this.addressRepository.countAll();
   }
 
+  async getAllAddresses(): Promise<Address[]> {
+    return this.addressRepository.findAll();
+  }
+
   async createAddress(address: Address): Promise<Address> {
     return this.addressRepository.save(address);
   }

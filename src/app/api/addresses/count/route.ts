@@ -13,9 +13,9 @@ export async function GET() {
       return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
     }
 
-    const count = await addressService.getTotalAddressCount();
+    const addresses = await addressService.getTotalAddressCount();
 
-    return NextResponse.json({ count });
+    return NextResponse.json({ count: addresses });
   } catch (error) {
     console.error("Erro ao buscar contagem de endereços:", error);
     return NextResponse.json({ error: "Erro ao buscar dados" }, { status: 500 });

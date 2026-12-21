@@ -1,4 +1,4 @@
-import { count, eq } from "drizzle-orm";
+import { asc, count, eq } from "drizzle-orm";
 import { Address } from "@/core/domains/address/entities/address";
 import type { AddressRepository } from "@/core/domains/address/repositories/address.repository";
 import { db } from "@/infrastructure/database/client";
@@ -70,6 +70,11 @@ export class DrizzleAddressRepository implements AddressRepository {
 
   async delete(id: string): Promise<void> {
     await db.delete(address).where(eq(address.id, id));
+  }
+
+  async findAll(): Promise<Address[]> {
+    const rows = await db.select().from(address).orderBy(asc(address.street), asc(address.number));
+    return rows.map((row) => Address.fromDatabase(row));
   }
 
   async findByOrganizationId(organizationId: string): Promise<Address[]> {
