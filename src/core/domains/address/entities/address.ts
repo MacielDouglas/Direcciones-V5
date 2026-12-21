@@ -95,6 +95,54 @@ export class Address extends Entity<AddressProps> {
     return this.props.longitude;
   }
 
+  public get image(): string | null | undefined {
+    return this.props.image;
+  }
+
+  public get info(): string | null | undefined {
+    return this.props.info;
+  }
+
+  public get businessName(): string | null | undefined {
+    return this.props.businessName;
+  }
+
+  public get organizationId(): string {
+    return this.props.organizationId;
+  }
+
+  public get personChanged(): boolean {
+    return this.props.personChanged;
+  }
+
+  public get noVisits(): boolean {
+    return this.props.noVisits;
+  }
+
+  public get createdByPersonId(): string | null | undefined {
+    return this.props.createdByPersonId;
+  }
+
+  public get updatedByPersonId(): string | null | undefined {
+    return this.props.updatedByPersonId;
+  }
+
+  public get cardId(): string | null | undefined {
+    return this.props.cardId;
+  }
+
+  public get pendingDeletionAt(): Date | null | undefined {
+    return this.props.pendingDeletionAt;
+  }
+
+  public get pendingDeletionByPersonId(): string | null | undefined {
+    return this.props.pendingDeletionByPersonId;
+  }
+
+  public get pendingDeletionReason(): string | null | undefined {
+    return this.props.pendingDeletionReason;
+  }
+
   public get fullAddress(): string {
     return `${this.props.street}, ${this.props.number} - ${this.props.neighborhood}, ${this.props.city}`;
   }

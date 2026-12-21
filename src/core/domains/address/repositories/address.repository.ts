@@ -6,4 +6,6 @@ export interface AddressRepository extends Repository<Address> {
   findActiveByOrganizationId(organizationId: string): Promise<Address[]>;
   findPendingDeletion(organizationId: string): Promise<Address[]>;
   findByCardId(cardId: string): Promise<Address[]>;
+  countByOrganizationId(organizationId: string): Promise<number>;
+  countAll(): Promise<number>;
 }

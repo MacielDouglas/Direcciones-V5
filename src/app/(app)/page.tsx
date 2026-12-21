@@ -19,15 +19,42 @@ const tabs: TabItem[] = [
   { href: "/profile", label: "Perfil", icon: <User className="h-5 w-5" /> },
 ];
 
+interface Stats {
+  addresses: number | null;
+  cards: number | null;
+}
+
 export default function HomePage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const [stats, setStats] = React.useState<Stats>({ addresses: null, cards: null });
+  const [loadingStats, setLoadingStats] = React.useState(true);
 
   React.useEffect(() => {
     if (status === "unauthenticated") {
       router.push("/login");
     }
   }, [status, router]);
+
+  React.useEffect(() => {
+    if (status !== "authenticated") return;
+
+    async function fetchStats() {
+      try {
+        const response = await fetch("/api/addresses/count");
+        if (response.ok) {
+          const data = await response.json();
+          setStats((prev) => ({ ...prev, addresses: data.count }));
+        }
+      } catch (error) {
+        console.error("Erro ao buscar estatísticas:", error);
+      } finally {
+        setLoadingStats(false);
+      }
+    }
+
+    fetchStats();
+  }, [status]);
 
   if (status === "loading") {
     return (
@@ -61,7 +88,7 @@ export default function HomePage() {
         }
       />
 
-      <main className="flex-1 px-4 py-4 space-y-6">
+      <main className="flex-1 space-y-6 px-4 py-4">
         {/* User Greeting */}
         <Card className="border-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
           <CardContent className="pt-4">
@@ -72,9 +99,9 @@ export default function HomePage() {
                 fallback={session?.user?.name?.[0] ?? "?"}
                 className="h-14 w-14 border-2 border-primary/20"
               />
-              <div className="flex-1 min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="text-sm text-muted-foreground">Olá,</p>
-                <h2 className="text-lg font-semibold truncate">{session?.user?.name}</h2>
+                <h2 className="truncate text-lg font-semibold">{session?.user?.name}</h2>
               </div>
             </div>
           </CardContent>
@@ -89,7 +116,13 @@ export default function HomePage() {
                   <MapPin className="h-5 w-5 text-blue-500" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">--</p>
+                  <p className="text-2xl font-bold">
+                    {loadingStats ? (
+                      <span className="inline-block h-6 w-8 animate-pulse rounded bg-muted" />
+                    ) : (
+                      (stats.addresses ?? 0)
+                    )}
+                  </p>
                   <p className="text-xs text-muted-foreground">Endereços</p>
                 </div>
               </div>
@@ -102,7 +135,13 @@ export default function HomePage() {
                   <CreditCard className="h-5 w-5 text-emerald-500" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">--</p>
+                  <p className="text-2xl font-bold">
+                    {loadingStats ? (
+                      <span className="inline-block h-6 w-8 animate-pulse rounded bg-muted" />
+                    ) : (
+                      (stats.cards ?? 0)
+                    )}
+                  </p>
                   <p className="text-xs text-muted-foreground">Tarjetas</p>
                 </div>
               </div>
@@ -115,8 +154,8 @@ export default function HomePage() {
           <h3 className="text-sm font-medium text-muted-foreground">Ações Rápidas</h3>
           <div className="grid grid-cols-2 gap-3">
             <Link href="/addresses/new">
-              <Card className="border-0 shadow-sm transition-all active:scale-[0.97] cursor-pointer">
-                <CardContent className="pt-4 pb-4 flex flex-col items-center gap-2">
+              <Card className="cursor-pointer border-0 shadow-sm transition-all active:scale-[0.97]">
+                <CardContent className="flex flex-col items-center gap-2 pt-4 pb-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
                     <MapPin className="h-6 w-6 text-primary" />
                   </div>
@@ -125,8 +164,8 @@ export default function HomePage() {
               </Card>
             </Link>
             <Link href="/cards/new">
-              <Card className="border-0 shadow-sm transition-all active:scale-[0.97] cursor-pointer">
-                <CardContent className="pt-4 pb-4 flex flex-col items-center gap-2">
+              <Card className="cursor-pointer border-0 shadow-sm transition-all active:scale-[0.97]">
+                <CardContent className="flex flex-col items-center gap-2 pt-4 pb-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10">
                     <CreditCard className="h-6 w-6 text-emerald-500" />
                   </div>
@@ -135,8 +174,8 @@ export default function HomePage() {
               </Card>
             </Link>
             <Link href="/agenda/new">
-              <Card className="border-0 shadow-sm transition-all active:scale-[0.97] cursor-pointer">
-                <CardContent className="pt-4 pb-4 flex flex-col items-center gap-2">
+              <Card className="cursor-pointer border-0 shadow-sm transition-all active:scale-[0.97]">
+                <CardContent className="flex flex-col items-center gap-2 pt-4 pb-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10">
                     <Calendar className="h-6 w-6 text-amber-500" />
                   </div>
@@ -145,8 +184,8 @@ export default function HomePage() {
               </Card>
             </Link>
             <Link href="/settings">
-              <Card className="border-0 shadow-sm transition-all active:scale-[0.97] cursor-pointer">
-                <CardContent className="pt-4 pb-4 flex flex-col items-center gap-2">
+              <Card className="cursor-pointer border-0 shadow-sm transition-all active:scale-[0.97]">
+                <CardContent className="flex flex-col items-center gap-2 pt-4 pb-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-500/10">
                     <Settings className="h-6 w-6 text-zinc-500" />
                   </div>
