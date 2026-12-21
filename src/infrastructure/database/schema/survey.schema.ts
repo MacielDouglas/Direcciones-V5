@@ -1,9 +1,14 @@
-import { doublePrecision, index, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import { doublePrecision, index, pgEnum, pgTable, timestamp, uuid } from "drizzle-orm/pg-core";
 import { organization } from "./organization.schema";
 import { person } from "./person.schema";
 
-export const pinStatusEnum = pgEnum("pin_status", ["PENDING", "SUGGESTED", "CONFIRMED", "CANCELLED"]);
+export const pinStatusEnum = pgEnum("pin_status", [
+  "PENDING",
+  "SUGGESTED",
+  "CONFIRMED",
+  "CANCELLED",
+]);
 
 export const survey = pgTable(
   "survey",
@@ -20,7 +25,7 @@ export const survey = pgTable(
   },
   (table) => ({
     orgIdx: index("survey_organization_id_idx").on(table.organizationId),
-  })
+  }),
 );
 
 export const surveyPin = pgTable(
@@ -48,7 +53,7 @@ export const surveyPin = pgTable(
   (table) => ({
     surveyIdx: index("survey_pin_survey_id_idx").on(table.surveyId),
     createdByIdx: index("survey_pin_created_by_idx").on(table.createdByPersonId),
-  })
+  }),
 );
 
 export const surveyRelations = relations(survey, ({ one, many }) => ({

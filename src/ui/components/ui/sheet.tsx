@@ -31,10 +31,12 @@ export function BottomSheet({ open, onClose, title, children, className }: Botto
   return (
     <div className={cn("fixed inset-0 z-50", !open && "pointer-events-none")}>
       {/* Overlay */}
-      <div
+      <button
+        type="button"
+        aria-label="Fechar"
         className={cn(
           "absolute inset-0 bg-black/60 transition-opacity duration-300",
-          open ? "opacity-100" : "opacity-0"
+          open ? "opacity-100" : "opacity-0",
         )}
         onClick={onClose}
       />
@@ -45,8 +47,11 @@ export function BottomSheet({ open, onClose, title, children, className }: Botto
           "absolute bottom-0 left-0 right-0 rounded-t-3xl bg-background transition-transform duration-300 ease-out",
           open ? "translate-y-0" : "translate-y-full",
           "safe-area-bottom",
-          className
+          className,
         )}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
       >
         {/* Handle */}
         <div className="flex justify-center pt-3 pb-2">
@@ -61,7 +66,7 @@ export function BottomSheet({ open, onClose, title, children, className }: Botto
         )}
 
         {/* Content */}
-        <div className="px-6 pb-6 max-h-[70vh] overflow-y-auto">{children}</div>
+        <div className="max-h-[70vh] overflow-y-auto px-6 pb-6">{children}</div>
       </div>
     </div>
   );
@@ -94,24 +99,28 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
 
   return (
     <div className={cn("fixed inset-0 z-50", !open && "pointer-events-none")}>
-      <div
+      {/* Overlay */}
+      <button
+        type="button"
+        aria-label="Fechar"
         className={cn(
           "absolute inset-0 bg-black/60 transition-opacity duration-300",
-          open ? "opacity-100" : "opacity-0"
+          open ? "opacity-100" : "opacity-0",
         )}
         onClick={onClose}
       />
 
       <div
         className={cn(
-          "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-md rounded-3xl bg-background p-6 shadow-2xl transition-all duration-300",
+          "absolute left-1/2 top-1/2 w-[90%] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-background p-6 shadow-2xl transition-all duration-300",
           open ? "scale-100 opacity-100" : "scale-95 opacity-0",
-          className
+          className,
         )}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
       >
-        {title && (
-          <h2 className="text-lg font-semibold mb-4">{title}</h2>
-        )}
+        {title && <h2 className="mb-4 text-lg font-semibold">{title}</h2>}
         {children}
       </div>
     </div>

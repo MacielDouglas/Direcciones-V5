@@ -1,5 +1,5 @@
-import type { UserRepository } from "../repositories/user.repository";
 import type { User } from "../entities/user";
+import type { UserRepository } from "../repositories/user.repository";
 
 export class UserService {
   constructor(private readonly userRepository: UserRepository) {}

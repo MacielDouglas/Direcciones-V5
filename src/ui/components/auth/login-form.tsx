@@ -1,9 +1,8 @@
 "use client";
 
-import * as React from "react";
-import { GoogleAuthButton } from "./google-auth-button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/components/ui/card";
 import { cn } from "@/lib/utils";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/components/ui/card";
+import { GoogleAuthButton } from "./google-auth-button";
 
 interface LoginFormProps {
   onGoogleLogin: () => Promise<void>;
@@ -34,6 +33,8 @@ export function LoginForm({
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
+              role="img"
+              aria-label="Logo"
             >
               <path d="M12 2L2 7l10 5 10-5-10-5z" />
               <path d="M2 17l10 5 10-5" />

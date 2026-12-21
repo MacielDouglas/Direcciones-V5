@@ -1,8 +1,8 @@
 "use client";
 
-import * as React from "react";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 interface MobileHeaderProps {
@@ -27,7 +27,7 @@ export function MobileHeader({
       className={cn(
         "sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur-lg supports-[backdrop-filter]:bg-background/80",
         "safe-area-top",
-        className
+        className,
       )}
     >
       {showBack && (
@@ -40,9 +40,7 @@ export function MobileHeader({
       )}
 
       <div className="flex-1 min-w-0">
-        {title && (
-          <h1 className="truncate text-base font-semibold leading-tight">{title}</h1>
-        )}
+        {title && <h1 className="truncate text-base font-semibold leading-tight">{title}</h1>}
         {subtitle && (
           <p className="truncate text-xs text-muted-foreground leading-tight">{subtitle}</p>
         )}

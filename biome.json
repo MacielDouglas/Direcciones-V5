@@ -1,8 +1,6 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.0.0/schema.json",
-  "organizeImports": {
-    "enabled": true
-  },
+  "$schema": "https://biomejs.dev/schemas/2.4.2/schema.json",
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "linter": {
     "enabled": true,
     "rules": {
@@ -18,6 +16,9 @@
       },
       "suspicious": {
         "noExplicitAny": "warn"
+      },
+      "performance": {
+        "noImgElement": "off"
       }
     }
   },
@@ -33,17 +34,24 @@
       "semicolons": "always"
     }
   },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
   "files": {
-    "ignore": [
-      "**/node_modules/**",
-      "**/.next/**",
-      "**/build/**",
-      "**/out/**",
-      "**/*.tsbuildinfo",
-      "**/next-env.d.ts",
-      "**/public/workbox-*.js",
-      "**/public/sw.js",
-      "**/public/worker-*.js"
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.next",
+      "!**/build",
+      "!**/out",
+      "!**/*.tsbuildinfo",
+      "!**/next-env.d.ts",
+      "!**/public/workbox-*.js",
+      "!**/public/sw.js",
+      "!**/public/worker-*.js",
+      "!.github"
     ]
   }
 }

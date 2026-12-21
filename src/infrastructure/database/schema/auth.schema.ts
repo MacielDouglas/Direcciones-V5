@@ -1,5 +1,5 @@
-import { boolean, index, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import { index, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 import { user } from "./user.schema";
 
 export const session = pgTable(
@@ -23,7 +23,7 @@ export const session = pgTable(
   },
   (table) => ({
     userIdx: index("session_user_id_idx").on(table.userId),
-  })
+  }),
 );
 
 export const account = pgTable(
@@ -51,10 +51,10 @@ export const account = pgTable(
   (table) => ({
     providerAccountUnique: unique("account_provider_account_unique").on(
       table.providerId,
-      table.accountId
+      table.accountId,
     ),
     userIdx: index("account_user_id_idx").on(table.userId),
-  })
+  }),
 );
 
 export const verification = pgTable(
@@ -72,7 +72,7 @@ export const verification = pgTable(
   },
   (table) => ({
     identifierIdx: index("verification_identifier_idx").on(table.identifier),
-  })
+  }),
 );
 
 export const sessionRelations = relations(session, ({ one }) => ({

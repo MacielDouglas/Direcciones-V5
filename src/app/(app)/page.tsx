@@ -1,15 +1,15 @@
 "use client";
 
-import * as React from "react";
-import { useRouter } from "next/navigation";
+import { Bell, Calendar, CreditCard, Home, LogOut, MapPin, Settings, User } from "lucide-react";
 import Link from "next/link";
-import { useSession, signOut } from "next-auth/react";
-import { Home, MapPin, CreditCard, Calendar, User, LogOut, Settings, Bell } from "lucide-react";
-import { MobileTabBar, type TabItem } from "@/ui/components/layout/mobile-tab-bar";
+import { useRouter } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
+import * as React from "react";
 import { MobileHeader } from "@/ui/components/layout/mobile-header";
-import { Card, CardContent } from "@/ui/components/ui/card";
+import { MobileTabBar, type TabItem } from "@/ui/components/layout/mobile-tab-bar";
 import { Avatar } from "@/ui/components/ui/avatar";
 import { Button } from "@/ui/components/ui/button";
+import { Card, CardContent } from "@/ui/components/ui/card";
 
 const tabs: TabItem[] = [
   { href: "/", label: "Início", icon: <Home className="h-5 w-5" /> },
@@ -44,7 +44,10 @@ export default function HomePage() {
         subtitle="Bem-vindo de volta"
         right={
           <div className="flex items-center gap-2">
-            <button className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-accent">
+            <button
+              type="button"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-accent"
+            >
               <Bell className="h-5 w-5" />
               <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-primary" />
             </button>

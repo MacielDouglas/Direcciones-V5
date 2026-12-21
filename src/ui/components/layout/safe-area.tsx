@@ -14,7 +14,7 @@ export function SafeArea({ children, position = "both", className }: SafeAreaPro
     position === "top" && "pt-[env(safe-area-inset-top)]",
     position === "bottom" && "pb-[env(safe-area-inset-bottom)]",
     position === "both" && "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",
-    className
+    className,
   );
 
   return <div className={classes}>{children}</div>;
@@ -83,7 +83,7 @@ export function PullToRefresh({
           <div
             className={cn(
               "h-6 w-6 rounded-full border-2 border-primary border-t-transparent",
-              isRefreshing && "animate-spin"
+              isRefreshing && "animate-spin",
             )}
           />
         </div>

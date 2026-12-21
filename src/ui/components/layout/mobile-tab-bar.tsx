@@ -1,8 +1,8 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface TabItem {
@@ -24,7 +24,7 @@ export function MobileTabBar({ items, className }: MobileTabBarProps) {
       className={cn(
         "fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 backdrop-blur-lg supports-[backdrop-filter]:bg-background/80",
         "safe-area-bottom",
-        className
+        className,
       )}
     >
       <div className="flex h-16 items-center justify-around px-2">
@@ -37,9 +37,7 @@ export function MobileTabBar({ items, className }: MobileTabBarProps) {
               className={cn(
                 "flex flex-col items-center justify-center gap-1 rounded-xl px-3 py-1.5 transition-all duration-200 min-w-[56px]",
                 "active:scale-95 touch-manipulation",
-                isActive
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
+                isActive ? "text-primary" : "text-muted-foreground hover:text-foreground",
               )}
             >
               <span className={cn("transition-transform", isActive && "scale-110")}>

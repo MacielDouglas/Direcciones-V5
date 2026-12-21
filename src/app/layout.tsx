@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { AuthProvider } from "@/ui/components/providers/auth-provider";
 import { ThemeProvider } from "@/ui/components/providers/theme-provider";
-import { ToastProvider } from "@/ui/components/ui/toast";
 import { PWAInstallPrompt } from "@/ui/components/pwa/pwa-install";
 import { ServiceWorkerRegister } from "@/ui/components/pwa/service-worker-register";
+import { ToastProvider } from "@/ui/components/ui/toast";
 import "./globals.css";
 
 const inter = Inter({
@@ -57,13 +58,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
       </head>
       <body className="min-h-dvh bg-background text-foreground font-sans antialiased overscroll-none">
-        <ThemeProvider>
-          <ToastProvider>
-            {children}
-            <PWAInstallPrompt />
-            <ServiceWorkerRegister />
-          </ToastProvider>
-        </ThemeProvider>
+        <AuthProvider>
+          <ThemeProvider>
+            <ToastProvider>
+              {children}
+              <PWAInstallPrompt />
+              <ServiceWorkerRegister />
+            </ToastProvider>
+          </ThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -1,9 +1,18 @@
-import { boolean, doublePrecision, index, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
-import { organization } from "./organization.schema";
-import { person } from "./person.schema";
+import {
+  boolean,
+  doublePrecision,
+  index,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
 import { card } from "./card.schema";
 import { addressInvite } from "./invite.schema";
+import { organization } from "./organization.schema";
+import { person } from "./person.schema";
 
 export const addressTypeEnum = pgEnum("address_type", ["residencial", "comercial", "outro"]);
 
@@ -51,7 +60,7 @@ export const address = pgTable(
     orgIdx: index("address_organization_id_idx").on(table.organizationId),
     latLngIdx: index("address_lat_lng_idx").on(table.latitude, table.longitude),
     createdByIdx: index("address_created_by_idx").on(table.createdByPersonId),
-  })
+  }),
 );
 
 export const addressRelations = relations(address, ({ one, many }) => ({

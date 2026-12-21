@@ -1,7 +1,6 @@
-import { boolean, index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
-import { session } from "./auth.schema";
-import { account } from "./auth.schema";
+import { boolean, index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { account, session } from "./auth.schema";
 import { person } from "./person.schema";
 
 export const user = pgTable(
@@ -27,7 +26,7 @@ export const user = pgTable(
   },
   (table) => ({
     emailIdx: index("user_email_idx").on(table.email),
-  })
+  }),
 );
 
 export const userRelations = relations(user, ({ one, many }) => ({

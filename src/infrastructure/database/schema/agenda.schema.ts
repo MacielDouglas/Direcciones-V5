@@ -1,5 +1,5 @@
-import { index, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import { index, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 import { organization } from "./organization.schema";
 import { person } from "./person.schema";
 
@@ -27,7 +27,7 @@ export const agendaEvent = pgTable(
   },
   (table) => ({
     orgDateIdx: index("agenda_event_org_date_idx").on(table.organizationId, table.date),
-  })
+  }),
 );
 
 export const agendaFieldOption = pgTable(
@@ -45,10 +45,10 @@ export const agendaFieldOption = pgTable(
     orgFieldUnique: unique("agenda_field_option_org_field_value_unique").on(
       table.organizationId,
       table.field,
-      table.value
+      table.value,
     ),
     orgFieldIdx: index("agenda_field_option_org_field_idx").on(table.organizationId, table.field),
-  })
+  }),
 );
 
 export const agendaEventRelations = relations(agendaEvent, ({ one }) => ({

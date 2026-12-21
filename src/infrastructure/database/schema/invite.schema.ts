@@ -1,10 +1,14 @@
-import { index, pgEnum, pgTable, text, timestamp, uuid, unique } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import { index, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { address } from "./address.schema";
 import { organization } from "./organization.schema";
 import { person } from "./person.schema";
-import { address } from "./address.schema";
 
-export const addressInviteTypeEnum = pgEnum("address_invite_type", ["CELEBRATION", "CONVENTION", "OTHER"]);
+export const addressInviteTypeEnum = pgEnum("address_invite_type", [
+  "CELEBRATION",
+  "CONVENTION",
+  "OTHER",
+]);
 export const tokenTypeEnum = pgEnum("token_type", ["OWNER_ONBOARDING", "INVITE"]);
 
 export const addressInvite = pgTable(
@@ -24,7 +28,7 @@ export const addressInvite = pgTable(
   },
   (table) => ({
     addressYearIdx: index("address_invite_address_year_idx").on(table.addressId, table.year),
-  })
+  }),
 );
 
 export const inviteToken = pgTable(
@@ -55,7 +59,7 @@ export const inviteToken = pgTable(
     orgIdx: index("invite_token_organization_id_idx").on(table.organizationId),
     typeIdx: index("invite_token_type_idx").on(table.type),
     personIdx: index("invite_token_person_id_idx").on(table.personId),
-  })
+  }),
 );
 
 export const addressInviteRelations = relations(addressInvite, ({ one }) => ({

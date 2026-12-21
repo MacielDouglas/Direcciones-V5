@@ -39,7 +39,7 @@ export function Toast({ message, type = "info", duration = 3000, onClose }: Toas
       className={cn(
         "fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-2 rounded-xl px-4 py-3 shadow-lg transition-all duration-300",
         colors[type],
-        isVisible ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0"
+        isVisible ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0",
       )}
     >
       <span className="text-sm font-medium">{icons[type]}</span>

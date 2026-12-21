@@ -1,10 +1,14 @@
-import { index, integer, pgEnum, pgTable, timestamp, uuid, unique } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import { index, integer, pgEnum, pgTable, timestamp, unique, uuid } from "drizzle-orm/pg-core";
+import { address } from "./address.schema";
 import { organization } from "./organization.schema";
 import { person } from "./person.schema";
-import { address } from "./address.schema";
 
-export const cardEventActionEnum = pgEnum("card_event_action", ["ASSIGNED", "RETURNED", "TRANSFERRED"]);
+export const cardEventActionEnum = pgEnum("card_event_action", [
+  "ASSIGNED",
+  "RETURNED",
+  "TRANSFERRED",
+]);
 
 export const card = pgTable(
   "card",
@@ -43,7 +47,7 @@ export const card = pgTable(
     lastWorkedIdx: index("card_last_worked_by_person_id_idx").on(table.lastWorkedByPersonId),
     ownerIdx: index("card_owner_person_id_idx").on(table.ownerPersonId),
     orgIdx: index("card_organization_id_idx").on(table.organizationId),
-  })
+  }),
 );
 
 export const cardEvent = pgTable(
@@ -65,7 +69,7 @@ export const cardEvent = pgTable(
   (table) => ({
     cardIdx: index("card_event_card_id_idx").on(table.cardId),
     personIdx: index("card_event_person_id_idx").on(table.personId),
-  })
+  }),
 );
 
 export const cardRelations = relations(card, ({ one, many }) => ({

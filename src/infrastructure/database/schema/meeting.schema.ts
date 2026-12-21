@@ -1,24 +1,21 @@
-import { jsonb, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import { jsonb, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 import { organization } from "./organization.schema";
 
-export const meetingConnection = pgTable(
-  "meeting_connection",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    organizationId: uuid("organization_id")
-      .notNull()
-      .references(() => organization.id, { onDelete: "cascade" })
-      .unique(),
-    baseUrl: text("base_url").notNull(),
-    token: text("token").notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true })
-      .notNull()
-      .defaultNow()
-      .$onUpdate(() => new Date()),
-  }
-);
+export const meetingConnection = pgTable("meeting_connection", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  organizationId: uuid("organization_id")
+    .notNull()
+    .references(() => organization.id, { onDelete: "cascade" })
+    .unique(),
+  baseUrl: text("base_url").notNull(),
+  token: text("token").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});
 
 export const meetingWeekProgram = pgTable(
   "meeting_week_program",
@@ -36,9 +33,9 @@ export const meetingWeekProgram = pgTable(
   (table) => ({
     orgWeekUnique: unique("meeting_week_program_org_week_unique").on(
       table.organizationId,
-      table.weekStart
+      table.weekStart,
     ),
-  })
+  }),
 );
 
 export const meetingConnectionRelations = relations(meetingConnection, ({ one }) => ({

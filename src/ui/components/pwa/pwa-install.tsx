@@ -74,17 +74,22 @@ export function PWAInstallPrompt({ className }: PWAInstallPromptProps) {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
+            role="img"
+            aria-label="Instalar"
           >
             <path d="M12 5v14M5 12l7 7 7-7" />
           </svg>
         </div>
         <div className="flex-1">
           <p className="text-sm font-medium">Instalar aplicativo</p>
-          <p className="text-xs text-muted-foreground">Adicione à tela inicial para acesso rápido</p>
+          <p className="text-xs text-muted-foreground">
+            Adicione à tela inicial para acesso rápido
+          </p>
         </div>
       </div>
       <div className="mt-3 flex gap-2">
         <button
+          type="button"
           onClick={handleInstall}
           disabled={isInstalling}
           className="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-all active:scale-[0.97] disabled:opacity-70"
@@ -92,6 +97,7 @@ export function PWAInstallPrompt({ className }: PWAInstallPromptProps) {
           {isInstalling ? "Instalando..." : "Instalar"}
         </button>
         <button
+          type="button"
           onClick={handleDismiss}
           className="flex-1 rounded-xl border border-border px-4 py-2.5 text-sm font-medium transition-all active:scale-[0.97]"
         >

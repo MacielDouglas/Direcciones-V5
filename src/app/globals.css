@@ -92,10 +92,14 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     @apply text-base;
   }
-  button, a, [role="button"] {
+  button,
+  a,
+  [role="button"] {
     @apply touch-manipulation;
   }
 }

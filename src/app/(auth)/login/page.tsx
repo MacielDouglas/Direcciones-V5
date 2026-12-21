@@ -1,12 +1,10 @@
 "use client";
 
-import * as React from "react";
-import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import * as React from "react";
 import { LoginForm } from "@/ui/components/auth/login-form";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [isLoading, setIsLoading] = React.useState(false);
 
   const handleGoogleLogin = React.useCallback(async () => {

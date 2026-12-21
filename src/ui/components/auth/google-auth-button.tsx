@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Button } from "@/ui/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Button } from "@/ui/components/ui/button";
 
 interface GoogleAuthButtonProps {
   onClick: () => Promise<void>;
@@ -35,7 +35,7 @@ export function GoogleAuthButton({ onClick, isLoading = false, className }: Goog
       className={cn(
         "w-full gap-3 border-2 bg-background hover:bg-accent/50 font-medium",
         loading && "opacity-70",
-        className
+        className,
       )}
     >
       {loading ? (
@@ -55,6 +55,8 @@ function GoogleIcon({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Google"
     >
       <path
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"

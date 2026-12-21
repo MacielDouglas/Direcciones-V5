@@ -1,12 +1,12 @@
-import { index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
-import { person } from "./person.schema";
+import { index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { address } from "./address.schema";
-import { card } from "./card.schema";
-import { survey } from "./survey.schema";
 import { agendaEvent, agendaFieldOption } from "./agenda.schema";
+import { card } from "./card.schema";
 import { inviteToken } from "./invite.schema";
 import { meetingConnection, meetingWeekProgram } from "./meeting.schema";
+import { person } from "./person.schema";
+import { survey } from "./survey.schema";
 
 export const organization = pgTable(
   "organization",
@@ -20,7 +20,7 @@ export const organization = pgTable(
   },
   (table) => ({
     slugIdx: index("organization_slug_idx").on(table.slug),
-  })
+  }),
 );
 
 export const organizationRelations = relations(organization, ({ many, one }) => ({
