@@ -4,4 +4,5 @@ import type { Organization } from "../entities/organization";
 export interface OrganizationRepository extends Repository<Organization> {
   findBySlug(slug: string): Promise<Organization | null>;
   findAll(): Promise<Organization[]>;
+  findFirst(): Promise<Organization | null>;
 }

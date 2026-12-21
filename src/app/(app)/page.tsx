@@ -10,6 +10,7 @@ import { MobileTabBar, type TabItem } from "@/ui/components/layout/mobile-tab-ba
 import { Avatar } from "@/ui/components/ui/avatar";
 import { Button } from "@/ui/components/ui/button";
 import { Card, CardContent } from "@/ui/components/ui/card";
+import { ThemeToggle } from "@/ui/components/ui/theme-toggle";
 
 const tabs: TabItem[] = [
   { href: "/", label: "Início", icon: <Home className="h-5 w-5" /> },
@@ -24,11 +25,19 @@ interface Stats {
   cards: number | null;
 }
 
+interface Organization {
+  id: string;
+  name: string;
+  slug: string;
+  logo: string | null;
+}
+
 export default function HomePage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const [stats, setStats] = React.useState<Stats>({ addresses: null, cards: null });
   const [loadingStats, setLoadingStats] = React.useState(true);
+  const [organization, setOrganization] = React.useState<Organization | null>(null);
 
   React.useEffect(() => {
     if (status === "unauthenticated") {
@@ -41,10 +50,19 @@ export default function HomePage() {
 
     async function fetchStats() {
       try {
-        const response = await fetch("/api/addresses/count");
-        if (response.ok) {
-          const data = await response.json();
-          setStats((prev) => ({ ...prev, addresses: data.count }));
+        const [countRes, orgRes] = await Promise.all([
+          fetch("/api/addresses/count"),
+          fetch("/api/organizations/current"),
+        ]);
+
+        if (countRes.ok) {
+          const countData = await countRes.json();
+          setStats((prev) => ({ ...prev, addresses: countData.count }));
+        }
+
+        if (orgRes.ok) {
+          const orgData = await orgRes.json();
+          setOrganization(orgData.organization);
         }
       } catch (error) {
         console.error("Erro ao buscar estatísticas:", error);
@@ -67,17 +85,19 @@ export default function HomePage() {
   return (
     <div className="flex min-h-dvh flex-col pb-20">
       <MobileHeader
-        title="Início"
-        subtitle="Bem-vindo de volta"
+        title="Direcciones"
+        subtitle={organization?.name ?? "Congregação"}
         right={
           <div className="flex items-center gap-2">
             <button
               type="button"
+              aria-label="Notificações"
               className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-accent"
             >
               <Bell className="h-5 w-5" />
               <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-primary" />
             </button>
+            <ThemeToggle />
             <Avatar
               src={session?.user?.image}
               alt={session?.user?.name ?? ""}
