@@ -10,16 +10,16 @@ export const user = pgTable(
     name: text("name").notNull(),
     email: text("email").notNull().unique(),
     image: text("image"),
-    emailVerified: boolean("email_verified").notNull().default(false),
+    emailVerified: boolean("emailVerified").notNull().default(false),
     role: text("role"),
-    isSuperUser: boolean("is_super_user").notNull().default(false),
+    isSuperUser: boolean("isSuperUser").notNull().default(false),
     banned: boolean("banned").notNull().default(false),
-    banReason: text("ban_reason"),
-    banExpires: timestamp("ban_expires", { withTimezone: true }),
+    banReason: text("banReason"),
+    banExpires: timestamp("banExpires", { withTimezone: true }),
     theme: text("theme"),
     language: text("language").notNull().default("pt"),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true })
+    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { withTimezone: true })
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
@@ -29,11 +29,8 @@ export const user = pgTable(
   }),
 );
 
-export const userRelations = relations(user, ({ one, many }) => ({
-  sessions: many(session),
+export const userRelations = relations(user, ({ many }) => ({
   accounts: many(account),
-  person: one(person, {
-    fields: [user.id],
-    references: [person.userId],
-  }),
+  sessions: many(session),
+  persons: many(person),
 }));

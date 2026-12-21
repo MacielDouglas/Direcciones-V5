@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm";
-import { pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { index, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { address } from "./address.schema";
 import { agendaEvent } from "./agenda.schema";
 import { card, cardEvent } from "./card.schema";
@@ -14,17 +14,17 @@ export const person = pgTable(
   "person",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    organizationId: uuid("organization_id").references(() => organization.id, {
+    organizationId: uuid("organizationId").references(() => organization.id, {
       onDelete: "cascade",
     }),
-    userId: uuid("user_id")
+    userId: uuid("userId")
       .references(() => user.id, { onDelete: "cascade" })
       .unique(),
     name: text("name").notNull(),
     role: text("role"),
-    lastActiveAt: timestamp("last_active_at", { withTimezone: true }).notNull().defaultNow(),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true })
+    lastActiveAt: timestamp("lastActiveAt", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { withTimezone: true })
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
@@ -44,23 +44,10 @@ export const personRelations = relations(person, ({ one, many }) => ({
     fields: [person.userId],
     references: [user.id],
   }),
-  cardsOwned: many(card, { relationName: "CardOwner" }),
-  cardsAssigned: many(card, { relationName: "CardAssignedTo" }),
-  createdCards: many(card, { relationName: "CardCreatedBy" }),
-  updatedCards: many(card, { relationName: "CardUpdatedBy" }),
-  cardEvents: many(cardEvent, { relationName: "CardEventWorker" }),
-  actorCardEvents: many(cardEvent, { relationName: "CardEventActor" }),
-  lastWorkedCards: many(card, { relationName: "CardLastWorkedBy" }),
-  createdAddresses: many(address, { relationName: "AddressCreatedBy" }),
-  updatedAddresses: many(address, { relationName: "AddressUpdatedBy" }),
-  deletionRequests: many(address, { relationName: "AddressDeletionRequests" }),
-  inviteDeliveries: many(address, { relationName: "AddressInviteDeliveredBy" }),
-  surveysCreated: many(surveyPin, { relationName: "SurveyCreatedPins" }),
-  surveysConfirmed: many(surveyPin, { relationName: "SurveyConfirmedPins" }),
-  agendaConductor: many(agendaEvent, { relationName: "AgendaEventConductor" }),
-  inviteTokensCreated: many(inviteToken, { relationName: "InviteTokensCreated" }),
-  inviteTokensUsed: many(inviteToken, { relationName: "InviteTokensUsed" }),
-  inviteTokens: many(inviteToken, { relationName: "InviteTokenPerson" }),
+  addresses: many(address),
+  cards: many(card),
+  cardEvents: many(cardEvent),
+  agendaEvents: many(agendaEvent),
+  inviteTokens: many(inviteToken),
+  surveyPins: many(surveyPin),
 }));
-
-import { index } from "drizzle-orm/pg-core";

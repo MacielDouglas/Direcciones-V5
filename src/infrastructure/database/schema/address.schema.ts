@@ -29,37 +29,37 @@ export const address = pgTable(
     longitude: doublePrecision("longitude"),
     image: text("image"),
     info: text("info"),
-    businessName: text("business_name"),
+    businessName: text("businessName"),
     active: boolean("active").notNull().default(true),
     confirmed: boolean("confirmed").notNull().default(false),
-    organizationId: uuid("organization_id")
+    organizationId: uuid("organizationId")
       .notNull()
       .references(() => organization.id, { onDelete: "cascade" }),
-    personChanged: boolean("person_changed").notNull().default(false),
-    noVisits: boolean("no_visits").notNull().default(false),
-    createdByPersonId: uuid("created_by_person_id").references(() => person.id, {
+    personChanged: boolean("personChanged").notNull().default(false),
+    noVisits: boolean("noVisits").notNull().default(false),
+    createdByPersonId: uuid("createdByPersonId").references(() => person.id, {
       onDelete: "set null",
     }),
-    updatedByPersonId: uuid("updated_by_person_id").references(() => person.id, {
+    updatedByPersonId: uuid("updatedByPersonId").references(() => person.id, {
       onDelete: "set null",
     }),
-    cardId: uuid("card_id").references(() => card.id),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true })
+    cardId: uuid("cardId").references(() => card.id),
+    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { withTimezone: true })
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
-    pendingDeletion: boolean("pending_deletion").notNull().default(false),
-    pendingDeletionAt: timestamp("pending_deletion_at", { withTimezone: true }),
-    pendingDeletionByPersonId: uuid("pending_deletion_by_person_id").references(() => person.id, {
+    pendingDeletion: boolean("pendingDeletion").notNull().default(false),
+    pendingDeletionAt: timestamp("pendingDeletionAt", { withTimezone: true }),
+    pendingDeletionByPersonId: uuid("pendingDeletionByPersonId").references(() => person.id, {
       onDelete: "set null",
     }),
-    pendingDeletionReason: text("pending_deletion_reason"),
+    pendingDeletionReason: text("pendingDeletionReason"),
   },
   (table) => ({
     orgIdx: index("address_organization_id_idx").on(table.organizationId),
-    latLngIdx: index("address_lat_lng_idx").on(table.latitude, table.longitude),
-    createdByIdx: index("address_created_by_idx").on(table.createdByPersonId),
+    cardIdx: index("address_card_id_idx").on(table.cardId),
+    pendingDeletionIdx: index("address_pending_deletion_idx").on(table.pendingDeletion),
   }),
 );
 
@@ -72,20 +72,20 @@ export const addressRelations = relations(address, ({ one, many }) => ({
     fields: [address.cardId],
     references: [card.id],
   }),
-  createdBy: one(person, {
+  createdByPerson: one(person, {
     fields: [address.createdByPersonId],
     references: [person.id],
-    relationName: "AddressCreatedBy",
+    relationName: "addressCreatedBy",
   }),
-  updatedBy: one(person, {
+  updatedByPerson: one(person, {
     fields: [address.updatedByPersonId],
     references: [person.id],
-    relationName: "AddressUpdatedBy",
+    relationName: "addressUpdatedBy",
   }),
-  requestedBy: one(person, {
+  pendingDeletionByPerson: one(person, {
     fields: [address.pendingDeletionByPersonId],
     references: [person.id],
-    relationName: "AddressDeletionRequests",
+    relationName: "addressPendingDeletionBy",
   }),
   invites: many(addressInvite),
 }));

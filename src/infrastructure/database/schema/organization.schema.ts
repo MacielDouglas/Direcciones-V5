@@ -16,21 +16,21 @@ export const organization = pgTable(
     slug: text("slug").notNull().unique(),
     logo: text("logo"),
     metadata: text("metadata"),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => ({
     slugIdx: index("organization_slug_idx").on(table.slug),
   }),
 );
 
-export const organizationRelations = relations(organization, ({ many, one }) => ({
+export const organizationRelations = relations(organization, ({ many }) => ({
   persons: many(person),
   addresses: many(address),
   cards: many(card),
-  surveys: many(survey),
-  agenda: many(agendaEvent),
-  agendaOptions: many(agendaFieldOption),
+  agendaEvents: many(agendaEvent),
+  agendaFieldOptions: many(agendaFieldOption),
   inviteTokens: many(inviteToken),
-  meetingConnection: one(meetingConnection),
+  surveys: many(survey),
   meetingWeekPrograms: many(meetingWeekProgram),
+  meetingConnections: many(meetingConnection),
 }));

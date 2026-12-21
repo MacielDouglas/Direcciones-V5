@@ -4,14 +4,14 @@ import { organization } from "./organization.schema";
 
 export const meetingConnection = pgTable("meeting_connection", {
   id: uuid("id").primaryKey().defaultRandom(),
-  organizationId: uuid("organization_id")
+  organizationId: uuid("organizationId")
     .notNull()
     .references(() => organization.id, { onDelete: "cascade" })
     .unique(),
-  baseUrl: text("base_url").notNull(),
+  baseUrl: text("baseUrl").notNull(),
   token: text("token").notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true })
+  createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true })
     .notNull()
     .defaultNow()
     .$onUpdate(() => new Date()),
@@ -21,14 +21,14 @@ export const meetingWeekProgram = pgTable(
   "meeting_week_program",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    organizationId: uuid("organization_id")
+    organizationId: uuid("organizationId")
       .notNull()
       .references(() => organization.id, { onDelete: "cascade" }),
-    weekStart: text("week_start").notNull(),
-    weekEnd: text("week_end").notNull(),
-    congregationName: text("congregation_name").notNull().default(""),
+    weekStart: text("weekStart").notNull(),
+    weekEnd: text("weekEnd").notNull(),
+    congregationName: text("congregationName").notNull().default(""),
     payload: jsonb("payload").notNull(),
-    fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull().defaultNow(),
+    fetchedAt: timestamp("fetchedAt", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => ({
     orgWeekUnique: unique("meeting_week_program_org_week_unique").on(

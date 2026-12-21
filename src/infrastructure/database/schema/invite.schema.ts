@@ -15,16 +15,16 @@ export const addressInvite = pgTable(
   "address_invite",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    addressId: uuid("address_id")
+    addressId: uuid("addressId")
       .notNull()
       .references(() => address.id, { onDelete: "cascade" }),
     year: text("year").notNull(),
     type: addressInviteTypeEnum("type").notNull(),
-    otherLabel: text("other_label"),
-    deliveredByPersonId: uuid("delivered_by_person_id").references(() => person.id, {
+    otherLabel: text("otherLabel"),
+    deliveredByPersonId: uuid("deliveredByPersonId").references(() => person.id, {
       onDelete: "set null",
     }),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => ({
     addressYearIdx: index("address_invite_address_year_idx").on(table.addressId, table.year),
@@ -37,22 +37,22 @@ export const inviteToken = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     token: text("token").notNull().unique(),
     type: tokenTypeEnum("type").notNull().default("INVITE"),
-    organizationId: uuid("organization_id").references(() => organization.id, {
+    organizationId: uuid("organizationId").references(() => organization.id, {
       onDelete: "cascade",
     }),
     role: text("role").notNull().default("member"),
-    createdByPersonId: uuid("created_by_person_id")
+    createdByPersonId: uuid("createdByPersonId")
       .notNull()
       .references(() => person.id, { onDelete: "cascade" }),
-    personId: uuid("person_id").references(() => person.id, {
+    personId: uuid("personId").references(() => person.id, {
       onDelete: "cascade",
     }),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-    usedAt: timestamp("used_at", { withTimezone: true }),
-    usedByPersonId: uuid("used_by_person_id").references(() => person.id, {
+    expiresAt: timestamp("expiresAt", { withTimezone: true }).notNull(),
+    usedAt: timestamp("usedAt", { withTimezone: true }),
+    usedByPersonId: uuid("usedByPersonId").references(() => person.id, {
       onDelete: "set null",
     }),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => ({
     tokenIdx: index("invite_token_token_idx").on(table.token),
