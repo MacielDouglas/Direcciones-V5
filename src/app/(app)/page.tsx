@@ -1,0 +1,173 @@
+"use client";
+
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
+import { Home, MapPin, CreditCard, Calendar, User, LogOut, Settings, Bell } from "lucide-react";
+import { MobileTabBar, type TabItem } from "@/ui/components/layout/mobile-tab-bar";
+import { MobileHeader } from "@/ui/components/layout/mobile-header";
+import { Card, CardContent } from "@/ui/components/ui/card";
+import { Avatar } from "@/ui/components/ui/avatar";
+import { Button } from "@/ui/components/ui/button";
+
+const tabs: TabItem[] = [
+  { href: "/", label: "Início", icon: <Home className="h-5 w-5" /> },
+  { href: "/addresses", label: "Endereços", icon: <MapPin className="h-5 w-5" /> },
+  { href: "/cards", label: "Tarjetas", icon: <CreditCard className="h-5 w-5" /> },
+  { href: "/agenda", label: "Agenda", icon: <Calendar className="h-5 w-5" /> },
+  { href: "/profile", label: "Perfil", icon: <User className="h-5 w-5" /> },
+];
+
+export default function HomePage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+
+  React.useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/login");
+    }
+  }, [status, router]);
+
+  if (status === "loading") {
+    return (
+      <div className="flex min-h-dvh items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-dvh flex-col pb-20">
+      <MobileHeader
+        title="Início"
+        subtitle="Bem-vindo de volta"
+        right={
+          <div className="flex items-center gap-2">
+            <button className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-accent">
+              <Bell className="h-5 w-5" />
+              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-primary" />
+            </button>
+            <Avatar
+              src={session?.user?.image}
+              alt={session?.user?.name ?? ""}
+              fallback={session?.user?.name?.[0] ?? "?"}
+              className="h-9 w-9"
+            />
+          </div>
+        }
+      />
+
+      <main className="flex-1 px-4 py-4 space-y-6">
+        {/* User Greeting */}
+        <Card className="border-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
+          <CardContent className="pt-4">
+            <div className="flex items-center gap-3">
+              <Avatar
+                src={session?.user?.image}
+                alt={session?.user?.name ?? ""}
+                fallback={session?.user?.name?.[0] ?? "?"}
+                className="h-14 w-14 border-2 border-primary/20"
+              />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm text-muted-foreground">Olá,</p>
+                <h2 className="text-lg font-semibold truncate">{session?.user?.name}</h2>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Quick Stats */}
+        <div className="grid grid-cols-2 gap-3">
+          <Card className="border-0 shadow-sm">
+            <CardContent className="pt-4 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
+                  <MapPin className="h-5 w-5 text-blue-500" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold">--</p>
+                  <p className="text-xs text-muted-foreground">Endereços</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          <Card className="border-0 shadow-sm">
+            <CardContent className="pt-4 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10">
+                  <CreditCard className="h-5 w-5 text-emerald-500" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold">--</p>
+                  <p className="text-xs text-muted-foreground">Tarjetas</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="space-y-3">
+          <h3 className="text-sm font-medium text-muted-foreground">Ações Rápidas</h3>
+          <div className="grid grid-cols-2 gap-3">
+            <Link href="/addresses/new">
+              <Card className="border-0 shadow-sm transition-all active:scale-[0.97] cursor-pointer">
+                <CardContent className="pt-4 pb-4 flex flex-col items-center gap-2">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
+                    <MapPin className="h-6 w-6 text-primary" />
+                  </div>
+                  <span className="text-sm font-medium">Novo Endereço</span>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="/cards/new">
+              <Card className="border-0 shadow-sm transition-all active:scale-[0.97] cursor-pointer">
+                <CardContent className="pt-4 pb-4 flex flex-col items-center gap-2">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10">
+                    <CreditCard className="h-6 w-6 text-emerald-500" />
+                  </div>
+                  <span className="text-sm font-medium">Nova Tarjeta</span>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="/agenda/new">
+              <Card className="border-0 shadow-sm transition-all active:scale-[0.97] cursor-pointer">
+                <CardContent className="pt-4 pb-4 flex flex-col items-center gap-2">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10">
+                    <Calendar className="h-6 w-6 text-amber-500" />
+                  </div>
+                  <span className="text-sm font-medium">Novo Evento</span>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="/settings">
+              <Card className="border-0 shadow-sm transition-all active:scale-[0.97] cursor-pointer">
+                <CardContent className="pt-4 pb-4 flex flex-col items-center gap-2">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-500/10">
+                    <Settings className="h-6 w-6 text-zinc-500" />
+                  </div>
+                  <span className="text-sm font-medium">Configurações</span>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+
+        {/* Sign Out */}
+        <div className="pt-4">
+          <Button
+            variant="ghost"
+            className="w-full justify-center gap-2 text-muted-foreground"
+            onClick={() => signOut({ callbackUrl: "/login" })}
+          >
+            <LogOut className="h-4 w-4" />
+            Sair
+          </Button>
+        </div>
+      </main>
+
+      <MobileTabBar items={tabs} />
+    </div>
+  );
+}
