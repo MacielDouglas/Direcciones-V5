@@ -1,6 +1,15 @@
 "use client";
 
-import { Bell, Calendar, CreditCard, Home, LogOut, MapPin, Settings, User } from "lucide-react";
+import {
+  Calendar,
+  ChevronRight,
+  CreditCard,
+  Home,
+  LogOut,
+  MapPin,
+  Settings,
+  User,
+} from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
@@ -8,7 +17,6 @@ import * as React from "react";
 import { MobileHeader } from "@/ui/components/layout/mobile-header";
 import { MobileTabBar, type TabItem } from "@/ui/components/layout/mobile-tab-bar";
 import { Avatar } from "@/ui/components/ui/avatar";
-import { Button } from "@/ui/components/ui/button";
 import { Card, CardContent } from "@/ui/components/ui/card";
 import { ThemeToggle } from "@/ui/components/ui/theme-toggle";
 
@@ -35,11 +43,27 @@ function OrgContent() {
   const [authorized, setAuthorized] = React.useState(false);
 
   const tabs: TabItem[] = [
-    { href: `/${slug}`, label: "Início", icon: <Home className="h-5 w-5" /> },
-    { href: `/${slug}/addresses`, label: "Endereços", icon: <MapPin className="h-5 w-5" /> },
-    { href: `/${slug}/cards`, label: "Tarjetas", icon: <CreditCard className="h-5 w-5" /> },
-    { href: `/${slug}/agenda`, label: "Agenda", icon: <Calendar className="h-5 w-5" /> },
-    { href: `/${slug}/profile`, label: "Perfil", icon: <User className="h-5 w-5" /> },
+    { href: `/${slug}`, label: "Início", icon: <Home className="h-5 w-5" aria-hidden="true" /> },
+    {
+      href: `/${slug}/addresses`,
+      label: "Endereços",
+      icon: <MapPin className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      href: `/${slug}/cards`,
+      label: "Tarjetas",
+      icon: <CreditCard className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      href: `/${slug}/agenda`,
+      label: "Agenda",
+      icon: <Calendar className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      href: `/${slug}/profile`,
+      label: "Perfil",
+      icon: <User className="h-5 w-5" aria-hidden="true" />,
+    },
   ];
 
   React.useEffect(() => {
@@ -94,9 +118,10 @@ function OrgContent() {
 
   if (status === "loading" || loading) {
     return (
-      <div className="flex min-h-dvh items-center justify-center">
+      <output className="flex min-h-dvh items-center justify-center" aria-label="Carregando">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-      </div>
+        <span className="sr-only">Carregando...</span>
+      </output>
     );
   }
 
@@ -111,18 +136,10 @@ function OrgContent() {
         subtitle={organization?.name ?? "Congregação"}
         right={
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Notificações"
-              className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-accent"
-            >
-              <Bell className="h-5 w-5" />
-              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-primary" />
-            </button>
             <ThemeToggle />
             <Avatar
               src={session?.user?.image}
-              alt={session?.user?.name ?? ""}
+              alt={`Foto de ${session?.user?.name ?? "usuário"}`}
               fallback={session?.user?.name?.[0] ?? "?"}
               className="h-9 w-9"
             />
@@ -131,116 +148,170 @@ function OrgContent() {
       />
 
       <main className="flex-1 space-y-6 px-4 py-4">
-        <Card className="border-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
-          <CardContent className="pt-4">
-            <div className="flex items-center gap-3">
-              <Avatar
-                src={session?.user?.image}
-                alt={session?.user?.name ?? ""}
-                fallback={session?.user?.name?.[0] ?? "?"}
-                className="h-14 w-14 border-2 border-primary/20"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm text-muted-foreground">Olá,</p>
-                <h2 className="truncate text-lg font-semibold">{session?.user?.name}</h2>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <div className="grid grid-cols-2 gap-3">
-          <Card className="border-0 shadow-sm">
-            <CardContent className="pt-4 pb-4">
+        {/* Saudação */}
+        <section aria-labelledby="greeting-heading">
+          <h2 id="greeting-heading" className="sr-only">
+            Saudação
+          </h2>
+          <Card className="border-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
+            <CardContent className="pt-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
-                  <MapPin className="h-5 w-5 text-blue-500" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">
-                    {stats.addresses ?? (
-                      <span className="inline-block h-6 w-8 animate-pulse rounded bg-muted" />
-                    )}
-                  </p>
-                  <p className="text-xs text-muted-foreground">Endereços</p>
+                <Avatar
+                  src={session?.user?.image}
+                  alt={`Foto de ${session?.user?.name ?? "usuário"}`}
+                  fallback={session?.user?.name?.[0] ?? "?"}
+                  className="h-14 w-14 border-2 border-primary/20"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm text-muted-foreground">Olá,</p>
+                  <p className="truncate text-lg font-semibold">{session?.user?.name}</p>
                 </div>
               </div>
             </CardContent>
           </Card>
-          <Card className="border-0 shadow-sm">
-            <CardContent className="pt-4 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10">
-                  <CreditCard className="h-5 w-5 text-emerald-500" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">
-                    {stats.cards ?? (
-                      <span className="inline-block h-6 w-8 animate-pulse rounded bg-muted" />
-                    )}
-                  </p>
-                  <p className="text-xs text-muted-foreground">Tarjetas</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        </section>
 
-        <div className="space-y-3">
-          <h3 className="text-sm font-medium text-muted-foreground">Ações Rápidas</h3>
+        {/* Resumo */}
+        <section aria-labelledby="stats-heading">
+          <h2 id="stats-heading" className="sr-only">
+            Resumo
+          </h2>
           <div className="grid grid-cols-2 gap-3">
-            <Link href={`/${slug}/addresses/new`}>
-              <Card className="cursor-pointer border-0 shadow-sm transition-all active:scale-[0.97]">
-                <CardContent className="flex flex-col items-center gap-2 pt-4 pb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
-                    <MapPin className="h-6 w-6 text-primary" />
+            <Card className="border-0 shadow-sm">
+              <CardContent className="pt-4 pb-4">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10"
+                    aria-hidden="true"
+                  >
+                    <MapPin className="h-5 w-5 text-blue-500" />
                   </div>
-                  <span className="text-sm font-medium">Novo Endereço</span>
-                </CardContent>
-              </Card>
-            </Link>
-            <Link href={`/${slug}/cards/new`}>
-              <Card className="cursor-pointer border-0 shadow-sm transition-all active:scale-[0.97]">
-                <CardContent className="flex flex-col items-center gap-2 pt-4 pb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10">
-                    <CreditCard className="h-6 w-6 text-emerald-500" />
+                  <div>
+                    <p className="text-2xl font-bold">
+                      <span className="sr-only">{stats.addresses ?? 0} endereços</span>
+                      <span aria-hidden="true">
+                        {stats.addresses ?? (
+                          <span className="inline-block h-6 w-8 animate-pulse rounded bg-muted" />
+                        )}
+                      </span>
+                    </p>
+                    <p className="text-xs text-muted-foreground">Endereços</p>
                   </div>
-                  <span className="text-sm font-medium">Nova Tarjeta</span>
-                </CardContent>
-              </Card>
-            </Link>
-            <Link href={`/${slug}/agenda/new`}>
-              <Card className="cursor-pointer border-0 shadow-sm transition-all active:scale-[0.97]">
-                <CardContent className="flex flex-col items-center gap-2 pt-4 pb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10">
-                    <Calendar className="h-6 w-6 text-amber-500" />
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="border-0 shadow-sm">
+              <CardContent className="pt-4 pb-4">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10"
+                    aria-hidden="true"
+                  >
+                    <CreditCard className="h-5 w-5 text-emerald-500" />
                   </div>
-                  <span className="text-sm font-medium">Novo Evento</span>
-                </CardContent>
-              </Card>
-            </Link>
-            <Link href={`/${slug}/settings`}>
-              <Card className="cursor-pointer border-0 shadow-sm transition-all active:scale-[0.97]">
-                <CardContent className="flex flex-col items-center gap-2 pt-4 pb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-500/10">
-                    <Settings className="h-6 w-6 text-zinc-500" />
+                  <div>
+                    <p className="text-2xl font-bold">
+                      <span className="sr-only">{stats.cards ?? 0} tarjetas</span>
+                      <span aria-hidden="true">
+                        {stats.cards ?? (
+                          <span className="inline-block h-6 w-8 animate-pulse rounded bg-muted" />
+                        )}
+                      </span>
+                    </p>
+                    <p className="text-xs text-muted-foreground">Tarjetas</p>
                   </div>
-                  <span className="text-sm font-medium">Configurações</span>
-                </CardContent>
-              </Card>
-            </Link>
+                </div>
+              </CardContent>
+            </Card>
           </div>
-        </div>
+        </section>
 
-        <div className="pt-4">
-          <Button
-            variant="ghost"
-            className="w-full justify-center gap-2 text-muted-foreground"
+        {/* Ações rápidas */}
+        <section aria-labelledby="actions-heading">
+          <h2 id="actions-heading" className="mb-3 text-sm font-medium text-muted-foreground">
+            Ações rápidas
+          </h2>
+          <nav aria-label="Ações rápidas">
+            <ul className="space-y-2">
+              <li>
+                <Link
+                  href={`/${slug}/addresses/new`}
+                  className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all active:scale-[0.98]"
+                  aria-label="Adicionar novo endereço"
+                >
+                  <div
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10"
+                    aria-hidden="true"
+                  >
+                    <MapPin className="h-5 w-5 text-primary" />
+                  </div>
+                  <span className="flex-1 text-sm font-medium">Novo endereço</span>
+                  <ChevronRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${slug}/cards/new`}
+                  className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all active:scale-[0.98]"
+                  aria-label="Adicionar nova tarjeta"
+                >
+                  <div
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10"
+                    aria-hidden="true"
+                  >
+                    <CreditCard className="h-5 w-5 text-emerald-500" />
+                  </div>
+                  <span className="flex-1 text-sm font-medium">Nova tarjeta</span>
+                  <ChevronRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${slug}/agenda/new`}
+                  className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all active:scale-[0.98]"
+                  aria-label="Adicionar novo evento na agenda"
+                >
+                  <div
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10"
+                    aria-hidden="true"
+                  >
+                    <Calendar className="h-5 w-5 text-amber-500" />
+                  </div>
+                  <span className="flex-1 text-sm font-medium">Novo evento</span>
+                  <ChevronRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${slug}/settings`}
+                  className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all active:scale-[0.98]"
+                  aria-label="Abrir configurações"
+                >
+                  <div
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-500/10"
+                    aria-hidden="true"
+                  >
+                    <Settings className="h-5 w-5 text-zinc-500" />
+                  </div>
+                  <span className="flex-1 text-sm font-medium">Configurações</span>
+                  <ChevronRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </section>
+
+        {/* Sair */}
+        <section aria-label="Sessão">
+          <button
+            type="button"
             onClick={() => signOut({ callbackUrl: "/login" })}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-medium text-muted-foreground shadow-sm transition-all active:scale-[0.98]"
           >
-            <LogOut className="h-4 w-4" />
-            Sair
-          </Button>
-        </div>
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            Sair da conta
+          </button>
+        </section>
       </main>
 
       <MobileTabBar items={tabs} />
@@ -252,9 +323,10 @@ export default function OrgPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="flex min-h-dvh items-center justify-center">
+        <output className="flex min-h-dvh items-center justify-center" aria-label="Carregando">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-        </div>
+          <span className="sr-only">Carregando...</span>
+        </output>
       }
     >
       <OrgContent />

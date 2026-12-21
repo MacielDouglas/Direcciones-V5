@@ -10,6 +10,7 @@ interface MobileHeaderProps {
   subtitle?: string;
   showBack?: boolean;
   backHref?: string;
+  backLabel?: string;
   right?: React.ReactNode;
   className?: string;
 }
@@ -19,6 +20,7 @@ export function MobileHeader({
   subtitle,
   showBack = false,
   backHref = "/",
+  backLabel = "Voltar",
   right,
   className,
 }: MobileHeaderProps) {
@@ -33,9 +35,10 @@ export function MobileHeader({
       {showBack && (
         <Link
           href={backHref}
-          className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full transition-colors active:bg-accent touch-manipulation"
+          aria-label={backLabel}
+          className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full transition-colors active:bg-accent touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <ArrowLeft className="h-5 w-5" />
+          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
         </Link>
       )}
 
