@@ -1,18 +1,17 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { signInSocial } from "@/test/test-utils";
 import LoginPage from "./page";
 
-const { signInSocial } = vi.hoisted(() => ({
-  signInSocial: vi.fn(),
-}));
+vi.mock("@/lib/auth-client", async () => {
+  const { signInSocial: mockSignInSocial } = await import("@/test/test-utils");
+  return {
+    authClient: { signIn: { social: mockSignInSocial } },
+    useAuth: () => ({ status: "unauthenticated", session: null }),
+  };
+});
 
-vi.mock("@/lib/auth-client", () => ({
-  authClient: { signIn: { social: signInSocial } },
-  useAuth: () => ({ status: "unauthenticated", session: null }),
-}));
-
-// O toggle de tema depende de next-themes/ThemeProvider — irrelevante para estes testes.
 vi.mock("@/ui/components/ui/theme-toggle", () => ({
   ThemeToggle: () => null,
 }));

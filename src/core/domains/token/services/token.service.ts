@@ -17,7 +17,7 @@ export class TokenService {
 
     const tokenValue = this.tokenRepository.generateToken();
     const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + 7); // 7 days
+    expiresAt.setHours(expiresAt.getHours() + 72); // 72 horas (3 dias)
 
     const token = TokenEntity.create({
       id: crypto.randomUUID(),

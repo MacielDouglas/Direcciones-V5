@@ -2,25 +2,23 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AuthStatus } from "@/lib/auth-client";
+import { fetchMock, pushMock, replaceMock, signOutMock, useAuthMock } from "@/test/test-utils";
 import WelcomePage from "./page";
 
-const { replaceMock, pushMock, signOutMock, useAuthMock } = vi.hoisted(() => ({
-  replaceMock: vi.fn(),
-  pushMock: vi.fn(),
-  signOutMock: vi.fn(),
-  useAuthMock: vi.fn(),
-}));
+vi.mock("next/navigation", async () => {
+  const { replaceMock: r, pushMock: p } = await import("@/test/test-utils");
+  return {
+    useRouter: () => ({ replace: r, push: p }),
+  };
+});
 
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace: replaceMock, push: pushMock }),
-}));
-
-vi.mock("@/lib/auth-client", () => ({
-  authClient: { signOut: signOutMock },
-  useAuth: useAuthMock,
-}));
-
-const fetchMock = vi.fn();
+vi.mock("@/lib/auth-client", async () => {
+  const { signOutMock: s, useAuthMock: u } = await import("@/test/test-utils");
+  return {
+    authClient: { signOut: s },
+    useAuth: u,
+  };
+});
 
 function jsonResponse(data: unknown, { ok = true, status = 200 } = {}) {
   return { ok, status, json: async () => data } as Response;
@@ -54,7 +52,8 @@ const joinTokenInfo = {
 };
 
 beforeEach(() => {
-  vi.stubGlobal("fetch", fetchMock);
+  vi.clearAllMocks();
+  global.fetch = fetchMock;
 });
 
 describe("WelcomePage", () => {
@@ -156,7 +155,7 @@ describe("WelcomePage", () => {
     expect(screen.getByRole("button", { name: "Validar token" })).toBeInTheDocument();
   });
 
-  it("cria uma organização a partir do token e navega para o novo slug", async () => {
+  it("redireciona para a página de criação de organização quando o token é de super user", async () => {
     const user = userEvent.setup();
     const createTokenInfo = {
       ...joinTokenInfo,
@@ -168,8 +167,7 @@ describe("WelcomePage", () => {
     };
     fetchMock
       .mockResolvedValueOnce(jsonResponse({ organization: null }))
-      .mockResolvedValueOnce(jsonResponse(createTokenInfo))
-      .mockResolvedValueOnce(jsonResponse({ organizationSlug: "minha-congregacao" }));
+      .mockResolvedValueOnce(jsonResponse(createTokenInfo));
     renderWelcome("authenticated");
 
     const tokenInput = await screen.findByLabelText<HTMLInputElement>("Token de acesso", {
@@ -178,25 +176,9 @@ describe("WelcomePage", () => {
     await user.type(tokenInput, "ABC123456");
     await user.click(screen.getByRole("button", { name: "Validar token" }));
 
-    await user.click(await screen.findByRole("button", { name: "Criar organização" }));
-
-    const nameInput = screen.getByLabelText("Nome da organização");
-    await user.type(nameInput, "Minha Congregação");
-    expect(screen.getByLabelText("Slug")).toHaveValue("minha-congregacao");
-
-    await user.click(screen.getByRole("button", { name: "Criar" }));
-
-    await waitFor(() => expect(pushMock).toHaveBeenCalledWith("/minha-congregacao"));
-    expect(fetchMock).toHaveBeenLastCalledWith(
-      "/api/organizations/create",
-      expect.objectContaining({
-        method: "POST",
-        body: JSON.stringify({
-          token: "ABC123456",
-          name: "Minha Congregação",
-          slug: "minha-congregacao",
-        }),
-      }),
+    // Deve redirecionar para a página de criação com o token na query string
+    await waitFor(() =>
+      expect(pushMock).toHaveBeenCalledWith("/welcome/create-organization?token=ABC123456"),
     );
   });
 

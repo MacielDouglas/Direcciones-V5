@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Loader2, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, Loader2, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { authClient, useAuth } from "@/lib/auth-client";
@@ -33,9 +33,6 @@ export default function WelcomePage() {
   const [tokenInfo, setTokenInfo] = React.useState<TokenInfo | null>(null);
   const [validating, setValidating] = React.useState(false);
   const [error, setError] = React.useState("");
-  const [showCreateForm, setShowCreateForm] = React.useState(false);
-  const [orgName, setOrgName] = React.useState("");
-  const [orgSlug, setOrgSlug] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
   const [hasOrganization, setHasOrganization] = React.useState<boolean | null>(null);
   const [deleting, setDeleting] = React.useState(false);
@@ -122,7 +119,6 @@ export default function WelcomePage() {
     setToken(cleaned);
     setTokenInfo(null);
     setError("");
-    setShowCreateForm(false);
   };
 
   const handleValidate = async () => {
@@ -149,6 +145,10 @@ export default function WelcomePage() {
       }
 
       setTokenInfo(data);
+      // Se for token de super user para criar organização, redireciona para página dedicada
+      if (data.canCreateOrganization) {
+        router.push(`/welcome/create-organization?token=${token}`);
+      }
     } catch {
       setError("Erro ao validar token");
     } finally {
@@ -182,46 +182,6 @@ export default function WelcomePage() {
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const handleCreate = async () => {
-    if (!orgName.trim() || !orgSlug.trim()) {
-      setError("Preencha todos os campos");
-      return;
-    }
-
-    setSubmitting(true);
-    setError("");
-
-    try {
-      const response = await fetch("/api/organizations/create", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, name: orgName, slug: orgSlug }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setError(data.error || "Erro ao criar organização");
-        return;
-      }
-
-      router.push(`/${data.organizationSlug}`);
-    } catch {
-      setError("Erro ao processar");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const generateSlug = (name: string) => {
-    return name
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
   };
 
   if (status === "loading") {
@@ -381,87 +341,6 @@ export default function WelcomePage() {
                 )}
                 Entrar
               </Button>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Token válido — criar */}
-        {tokenInfo?.canCreateOrganization && !showCreateForm && (
-          <Card className="mt-6">
-            <CardContent className="p-5">
-              <h2 className="text-lg font-extrabold tracking-tight text-display">
-                Criar organização
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Este token permite criar uma nova organização no Direcciones
-              </p>
-              <Button onClick={() => setShowCreateForm(true)} size="lg" className="mt-5 w-full">
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                Criar organização
-              </Button>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Formulário de criação */}
-        {tokenInfo?.canCreateOrganization && showCreateForm && (
-          <Card className="mt-6">
-            <CardContent className="space-y-4 p-5">
-              <div>
-                <label htmlFor="orgName" className="mb-2 block text-sm font-semibold">
-                  Nome da organização
-                </label>
-                <input
-                  id="orgName"
-                  type="text"
-                  value={orgName}
-                  onChange={(e) => {
-                    setOrgName(e.target.value);
-                    setOrgSlug(generateSlug(e.target.value));
-                  }}
-                  placeholder="Minha Congregação"
-                  autoComplete="organization-name"
-                  autoCapitalize="words"
-                  enterKeyHint="done"
-                  className="h-12 w-full rounded-full border border-border bg-background px-4 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                />
-              </div>
-              <div>
-                <label htmlFor="orgSlug" className="mb-2 block text-sm font-semibold">
-                  Slug
-                </label>
-                <input
-                  id="orgSlug"
-                  type="text"
-                  value={orgSlug}
-                  onChange={(e) => setOrgSlug(e.target.value.toLowerCase())}
-                  placeholder="minha-congregacao"
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  enterKeyHint="done"
-                  className="h-12 w-full rounded-full border border-border bg-background px-4 font-mono placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                />
-              </div>
-              <div className="flex gap-3 pt-1">
-                <Button
-                  variant="outline"
-                  onClick={() => setShowCreateForm(false)}
-                  size="lg"
-                  className="flex-1"
-                >
-                  Voltar
-                </Button>
-                <Button onClick={handleCreate} disabled={submitting} size="lg" className="flex-1">
-                  {submitting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                  )}
-                  Criar
-                </Button>
-              </div>
             </CardContent>
           </Card>
         )}
