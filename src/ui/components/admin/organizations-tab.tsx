@@ -1,6 +1,6 @@
 "use client";
 
-import { Pencil, Plus, Trash2, Users } from "lucide-react";
+import { LogIn, Pencil, Plus, Trash2, Users } from "lucide-react";
 import * as React from "react";
 import { Badge } from "@/ui/components/ui/badge";
 import { Button } from "@/ui/components/ui/button";
@@ -129,15 +129,26 @@ export function OrganizationsTab() {
                     /{org.slug}
                   </p>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setMembersTarget(org)}
-                  aria-label={`Ver membros de ${org.name}`}
-                >
-                  <Users className="h-4 w-4" aria-hidden="true" />
-                  Membros
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => (window.location.href = `/${org.slug}`)}
+                    aria-label={`Entrar na organização ${org.name}`}
+                  >
+                    <LogIn className="h-4 w-4" aria-hidden="true" />
+                    Entrar
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setMembersTarget(org)}
+                    aria-label={`Ver membros de ${org.name}`}
+                  >
+                    <Users className="h-4 w-4" aria-hidden="true" />
+                    Membros
+                  </Button>
+                </div>
               </div>
 
               <div className="mt-3 flex flex-wrap gap-2">
