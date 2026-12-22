@@ -53,3 +53,7 @@ next-env.d.ts
 
 # bun cache local (opcional)
 # .bun/
+
+# skill design-taste-frontend (instalada localmente) e saída gerada por ela
+.agents/
+.taste-skill/

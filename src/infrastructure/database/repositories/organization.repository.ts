@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { Organization } from "@/core/domains/organization/entities/organization";
 import type { OrganizationRepository } from "@/core/domains/organization/repositories/organization.repository";
 import { db } from "@/infrastructure/database/client";
-import { organization } from "@/infrastructure/database/schema";
+import { organization, person } from "@/infrastructure/database/schema";
 
 export class DrizzleOrganizationRepository implements OrganizationRepository {
   async findById(id: string): Promise<Organization | null> {
@@ -53,5 +53,16 @@ export class DrizzleOrganizationRepository implements OrganizationRepository {
     const rows = await db.select().from(organization).limit(1);
     if (rows.length === 0) return null;
     return Organization.fromDatabase(rows[0]);
+  }
+
+  async findByUserId(userId: string): Promise<Organization | null> {
+    const rows = await db
+      .select({ organization })
+      .from(organization)
+      .innerJoin(person, eq(person.organizationId, organization.id))
+      .where(eq(person.userId, userId))
+      .limit(1);
+    if (rows.length === 0) return null;
+    return Organization.fromDatabase(rows[0].organization);
   }
 }

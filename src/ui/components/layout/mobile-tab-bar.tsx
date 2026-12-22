@@ -23,12 +23,12 @@ export function MobileTabBar({ items, className }: MobileTabBarProps) {
     <nav
       aria-label="Navegação principal"
       className={cn(
-        "fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 backdrop-blur-lg supports-[backdrop-filter]:bg-background/80",
+        "fixed bottom-0 left-0 right-0 z-50 border-t border-border/70 bg-background/95 backdrop-blur-lg supports-[backdrop-filter]:bg-background/80",
         "safe-area-bottom",
         className,
       )}
     >
-      <ul className="flex h-16 items-center justify-around px-2">
+      <ul className="flex h-16 items-stretch justify-around px-1">
         {items.map((item) => {
           const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
@@ -37,19 +37,17 @@ export function MobileTabBar({ items, className }: MobileTabBarProps) {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1 rounded-xl px-3 py-1.5 transition-all duration-200 min-w-[56px]",
-                  "active:scale-95 touch-manipulation",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                  isActive ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                  "flex h-full flex-col items-center justify-center gap-1 px-1 transition-colors",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <span
-                  className={cn("transition-transform", isActive && "scale-110")}
-                  aria-hidden="true"
-                >
+                <span aria-hidden="true" className="transition-transform duration-200">
                   {item.icon}
                 </span>
-                <span className={cn("text-[10px] font-medium", isActive && "font-semibold")}>
+                <span
+                  className={cn("text-[11px] leading-none", isActive ? "font-bold" : "font-medium")}
+                >
                   {item.label}
                 </span>
                 {isActive && <span className="sr-only">(página atual)</span>}

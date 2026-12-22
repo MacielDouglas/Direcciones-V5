@@ -6,7 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-figure);
+  --font-body: var(--font-figure);
+  --font-display: var(--font-figure);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -15,6 +17,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-fg: var(--accent-fg);
+  --color-success: var(--success);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -29,51 +33,57 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 28px -16px rgb(0 0 0 / 0.18);
+  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 20px -10px rgb(0 0 0 / 0.2);
 }
 
 :root {
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #111111;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #111111;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --primary: #2563eb;
+  --popover-foreground: #111111;
+  --primary: #111111;
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #0a0a0a;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #0a0a0a;
-  --destructive: #ef4444;
+  --secondary: #f7f7f6;
+  --secondary-foreground: #111111;
+  --muted: #f7f7f6;
+  --muted-foreground: #717171;
+  --accent: #ff385c;
+  --accent-foreground: #ffffff;
+  --accent-fg: #c81e45;
+  --success: #008a05;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #2563eb;
-  --radius: 1rem;
+  --border: #e8e8e6;
+  --input: #e8e8e6;
+  --ring: #ff385c;
+  --radius: 0.75rem;
 }
 
 .dark {
   --background: #000000;
   --foreground: #fafafa;
-  --card: #111111;
+  --card: #141414;
   --card-foreground: #fafafa;
-  --popover: #111111;
+  --popover: #141414;
   --popover-foreground: #fafafa;
-  --primary: #3b82f6;
-  --primary-foreground: #ffffff;
-  --secondary: #1a1a1a;
+  --primary: #ffffff;
+  --primary-foreground: #111111;
+  --secondary: #1c1c1c;
   --secondary-foreground: #fafafa;
-  --muted: #1a1a1a;
-  --muted-foreground: #a1a1aa;
-  --accent: #1a1a1a;
-  --accent-foreground: #fafafa;
+  --muted: #1c1c1c;
+  --muted-foreground: #a1a1a1;
+  --accent: #ff385c;
+  --accent-foreground: #ffffff;
+  --accent-fg: #ff8093;
+  --success: #4ade80;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #3b82f6;
+  --border: #383838;
+  --input: #383838;
+  --ring: #ff385c;
 }
 
 @layer base {
@@ -82,7 +92,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   html {
-    @apply font-sans;
+    font-family:
+      var(--font-figure), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
@@ -91,6 +102,15 @@
     overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
   input,
   textarea,
@@ -101,6 +121,10 @@
   a,
   [role="button"] {
     @apply touch-manipulation;
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
   }
 }
 
@@ -118,8 +142,8 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  .text-shadow-sm {
-    text-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  .text-display {
+    font-family: var(--font-figure), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
@@ -139,5 +163,17 @@
 @supports (padding: env(safe-area-inset-bottom)) {
   .safe-area-bottom {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Reduced motion (fora de @layer: estilos sem layer vencem utilities do Tailwind) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
 }

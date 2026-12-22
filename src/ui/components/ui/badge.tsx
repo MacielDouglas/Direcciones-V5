@@ -1,32 +1,33 @@
 "use client";
 
+import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
-export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: "default" | "secondary" | "destructive" | "outline" | "success" | "warning";
+const badgeVariants = cva(
+  "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground",
+        secondary: "bg-muted text-muted-foreground",
+        accent: "bg-accent/10 text-accent-fg",
+        destructive: "bg-destructive/10 text-destructive",
+        outline: "border border-border text-foreground",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
+);
+
+export interface BadgeProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof badgeVariants> {}
+
+function Badge({ className, variant, ...props }: BadgeProps) {
+  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
 }
 
-function Badge({ className, variant = "default", ...props }: BadgeProps) {
-  const variants = {
-    default: "border-transparent bg-primary text-primary-foreground shadow-sm",
-    secondary: "border-transparent bg-secondary text-secondary-foreground",
-    destructive: "border-transparent bg-destructive text-destructive-foreground shadow-sm",
-    outline: "text-foreground",
-    success: "border-transparent bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-    warning: "border-transparent bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  };
-
-  return (
-    <div
-      className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors",
-        variants[variant],
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-export { Badge };
+export { Badge, badgeVariants };

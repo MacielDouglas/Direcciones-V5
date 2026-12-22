@@ -18,15 +18,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   }, []);
 
   if (!mounted) {
-    return (
-      <div
-        className={cn(
-          "flex h-10 w-10 items-center justify-center rounded-full transition-colors",
-          className,
-        )}
-        aria-hidden="true"
-      />
-    );
+    return <div className={cn("h-9 w-9", className)} aria-hidden="true" />;
   }
 
   const isDark = resolvedTheme === "dark";
@@ -42,15 +34,15 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       aria-label={isDark ? "Mudar para tema claro" : "Mudar para tema escuro"}
       aria-pressed={isDark}
       className={cn(
-        "flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-accent active:scale-95 touch-manipulation",
+        "flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-muted",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         className,
       )}
     >
       {isDark ? (
-        <Sun className="h-5 w-5 text-amber-500" aria-hidden="true" />
+        <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
       ) : (
-        <Moon className="h-5 w-5 text-slate-600 dark:text-slate-400" aria-hidden="true" />
+        <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
       )}
     </button>
   );

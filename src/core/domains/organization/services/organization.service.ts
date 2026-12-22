@@ -12,7 +12,10 @@ export class OrganizationService {
     return this.organizationRepository.findBySlug(slug);
   }
 
-  async getCurrentOrganization(): Promise<Organization | null> {
+  async getCurrentOrganization(userId?: string): Promise<Organization | null> {
+    if (userId) {
+      return this.organizationRepository.findByUserId(userId);
+    }
     return this.organizationRepository.findFirst();
   }
 
