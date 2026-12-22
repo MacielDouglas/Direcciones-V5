@@ -41,7 +41,6 @@ export default function WelcomePage() {
   const [deleting, setDeleting] = React.useState(false);
   const [deleteAccountOpen, setDeleteAccountOpen] = React.useState(false);
   const [checked, setChecked] = React.useState(false);
-  const deleteDialogTitleId = React.useId();
 
   React.useEffect(() => {
     if (status === "unauthenticated") {
@@ -480,9 +479,9 @@ export default function WelcomePage() {
       </div>
 
       <Dialog open={deleteAccountOpen} onOpenChange={setDeleteAccountOpen}>
-        <DialogContent className="sm:max-w-[360px]" aria-labelledby={deleteDialogTitleId}>
+        <DialogContent>
           <DialogHeader className="space-y-2">
-            <DialogTitle id={deleteDialogTitleId}>Excluir minha conta</DialogTitle>
+            <DialogTitle>Excluir minha conta</DialogTitle>
             <DialogDescription>
               Essa ação encerrará sua sessão e não pode ser desfeita. Tem certeza?
             </DialogDescription>
