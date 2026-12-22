@@ -49,7 +49,7 @@ export function UserMenu({ className, slug }: UserMenuProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger>
         <Avatar
           className={cn(
             "h-8 w-8 cursor-pointer hover:ring-2 hover:ring-ring hover:ring-offset-2 transition-all",
@@ -60,7 +60,7 @@ export function UserMenu({ className, slug }: UserMenuProps) {
           fallback={session?.user?.name?.[0] ?? "?"}
         />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56 min-w-[14rem]" align="end" forceMount>
+      <DropdownMenuContent className="w-56 min-w-[14rem]" sideOffset={8}>
         <DropdownMenuLabel className="font-semibold">{session.user.name}</DropdownMenuLabel>
         <DropdownMenuSeparator />
 
