@@ -85,7 +85,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Slug já existe" }, { status: 409 });
     }
 
-    const created = await db.insert(organization).values({ name, slug }).returning();
+    const created = await db
+      .insert(organization)
+      .values({ id: crypto.randomUUID(), name, slug })
+      .returning();
 
     return NextResponse.json(
       {

@@ -88,6 +88,7 @@ export async function POST(request: Request) {
     const newOrgs = await db
       .insert(organization)
       .values({
+        id: crypto.randomUUID(),
         name: name.trim(),
         slug: slug.trim().toLowerCase(),
       })
