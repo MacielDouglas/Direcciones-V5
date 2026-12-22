@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRight, Building, KeyRound, Loader2, Plus } from "lucide-react";
+import { ArrowRight, Loader2, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
 import * as React from "react";
+import { authClient, useAuth } from "@/lib/auth-client";
 import { Button } from "@/ui/components/ui/button";
 import { Card, CardContent } from "@/ui/components/ui/card";
 
@@ -18,7 +18,7 @@ interface TokenInfo {
 }
 
 export default function WelcomePage() {
-  const { status } = useSession();
+  const { status } = useAuth();
   const router = useRouter();
   const [token, setToken] = React.useState("");
   const [tokenInfo, setTokenInfo] = React.useState<TokenInfo | null>(null);
@@ -28,12 +28,89 @@ export default function WelcomePage() {
   const [orgName, setOrgName] = React.useState("");
   const [orgSlug, setOrgSlug] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
+  const [hasOrganization, setHasOrganization] = React.useState<boolean | null>(null);
+  const [deleting, setDeleting] = React.useState(false);
+  const [checked, setChecked] = React.useState(false);
 
   React.useEffect(() => {
     if (status === "unauthenticated") {
-      router.push("/login");
+      router.replace("/login");
+      return;
     }
-  }, [status, router]);
+    if (status !== "authenticated" || checked) return;
+
+    // Já pertence a uma organização → home dela (não deve ficar parado no /welcome)
+    let cancelled = false;
+    async function redirectIfMember() {
+      try {
+        const response = await fetch("/api/organizations/current");
+        if (!response.ok) {
+          if (!cancelled) {
+            setHasOrganization(false);
+            setChecked(true);
+          }
+          return;
+        }
+        const data = await response.json();
+        if (!cancelled && data.organization) {
+          router.replace(`/${data.organization.slug}`);
+        } else if (!cancelled) {
+          setHasOrganization(false);
+          setChecked(true);
+        }
+      } catch {
+        if (!cancelled) {
+          setHasOrganization(false);
+          setChecked(true);
+        }
+      }
+    }
+    redirectIfMember();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [status, router, checked]);
+
+  const handleSignOut = async () => {
+    await authClient.signOut({
+      fetchOptions: { onSuccess: () => router.replace("/login") },
+    });
+  };
+
+  const handleDeleteAccount = async () => {
+    if (
+      !window.confirm(
+        "Tem certeza que deseja excluir sua conta e sair completamente da aplicação? Essa ação não pode ser desfeita.",
+      )
+    ) {
+      return;
+    }
+
+    setDeleting(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/users/delete", {
+        method: "DELETE",
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Erro ao excluir conta");
+        return;
+      }
+
+      await authClient.signOut({
+        fetchOptions: { onSuccess: () => router.replace("/login") },
+      });
+    } catch {
+      setError("Erro ao excluir conta");
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const handleTokenChange = (value: string) => {
     const cleaned = value
@@ -147,127 +224,189 @@ export default function WelcomePage() {
 
   if (status === "loading") {
     return (
-      <div className="flex min-h-dvh items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-      </div>
+      <output className="flex min-h-dvh items-center justify-center" aria-label="Carregando">
+        <div className="h-5 w-5 animate-spin rounded-full border-2 border-foreground border-t-transparent" />
+        <span className="sr-only">Carregando...</span>
+      </output>
+    );
+  }
+
+  // Usuário autenticado: verifica se pertence a uma organização antes de mostrar o welcome
+  if (status === "authenticated" && !checked) {
+    return (
+      <output
+        className="flex min-h-dvh items-center justify-center"
+        aria-label="Verificando organização"
+      >
+        <div className="h-5 w-5 animate-spin rounded-full border-2 border-foreground border-t-transparent" />
+        <span className="sr-only">Verificando sua organização...</span>
+      </output>
     );
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-6 py-12">
-      <div className="w-full max-w-sm space-y-6">
-        {/* Header */}
-        <div className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
-            <KeyRound className="h-8 w-8 text-primary" />
-          </div>
-          <h1 className="text-2xl font-bold">Bem-vindo ao Direcciones</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Para continuar, você precisa de um token de acesso
+    <div className="flex min-h-dvh flex-col px-6 py-12">
+      <div className="mx-auto w-full max-w-[380px]">
+        {/* Cabeçalho */}
+        <header>
+          <span className="text-lg font-extrabold tracking-tight text-display">Direcciones</span>
+          <h1 className="mt-8 text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-display">
+            Digite seu token de acesso
+          </h1>
+          <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
+            Peça um token ao administrador da sua congregação para continuar
           </p>
-        </div>
+        </header>
 
-        {/* Token Input */}
-        <Card className="border-0 shadow-sm">
-          <CardContent className="pt-4 pb-4 space-y-4">
-            <div>
-              <label htmlFor="token" className="mb-2 block text-sm font-medium">
-                Token de acesso
-              </label>
-              <input
-                id="token"
-                type="text"
-                value={token}
-                onChange={(e) => handleTokenChange(e.target.value)}
-                placeholder="XXXXXXXXX"
-                maxLength={9}
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-center font-mono text-lg tracking-widest placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-                disabled={!!tokenInfo}
-              />
-              <p className="mt-2 text-xs text-muted-foreground">9 caracteres alfanuméricos</p>
-            </div>
+        {/* Token */}
+        <section aria-labelledby="token-heading" className="mt-8">
+          <h2 id="token-heading" className="sr-only">
+            Token de acesso
+          </h2>
+          <label htmlFor="token" className="mb-2 block text-sm font-semibold">
+            Token de acesso
+          </label>
+          <input
+            id="token"
+            type="text"
+            value={token}
+            onChange={(e) => handleTokenChange(e.target.value)}
+            placeholder="XXXXXXXXX"
+            maxLength={9}
+            autoComplete="off"
+            spellCheck={false}
+            aria-describedby="token-help"
+            aria-invalid={error ? true : undefined}
+            className="h-14 w-full rounded-full border border-border bg-card px-6 text-center font-mono text-xl font-semibold tracking-[0.3em] shadow-pill placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+            disabled={!!tokenInfo}
+          />
+          <p id="token-help" className="mt-2 text-xs text-muted-foreground">
+            9 caracteres alfanuméricos
+          </p>
 
-            {error && <p className="text-sm text-red-500">{error}</p>}
+          {error && (
+            <p role="alert" className="mt-3 text-sm font-medium text-destructive">
+              {error}
+            </p>
+          )}
 
-            {!tokenInfo && (
+          {!tokenInfo && (
+            <Button
+              onClick={handleValidate}
+              disabled={token.length !== 9 || validating}
+              size="lg"
+              className="mt-5 w-full"
+            >
+              {validating ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  Validando...
+                </>
+              ) : (
+                "Validar token"
+              )}
+            </Button>
+          )}
+        </section>
+
+        {/* Sair da conta */}
+        {status === "authenticated" && (
+          <Card className="mt-6">
+            <CardContent className="p-5">
+              <h2 className="text-lg font-extrabold tracking-tight text-display">Sair da conta</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Encerrar sua sessão e retornar à página de login.
+              </p>
+              <Button onClick={handleSignOut} size="lg" className="mt-5 w-full">
+                Sair da conta
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Sem organização — sair da aplicação */}
+        {hasOrganization === false && !tokenInfo && (
+          <Card className="mt-6">
+            <CardContent className="p-5">
+              <h2 className="text-lg font-extrabold tracking-tight text-display">
+                Você não possui uma organização
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Você não está vinculado a nenhuma organização. Se desejar, pode excluir sua conta e
+                sair completamente da aplicação.
+              </p>
               <Button
-                onClick={handleValidate}
-                disabled={token.length !== 9 || validating}
-                className="w-full"
+                onClick={handleDeleteAccount}
+                disabled={deleting}
+                variant="destructive"
+                size="lg"
+                className="mt-5 w-full"
               >
-                {validating ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Validando...
-                  </>
+                {deleting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : (
-                  "Validar Token"
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
                 )}
+                Excluir minha conta
               </Button>
-            )}
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
 
-        {/* Token Valid - Join */}
+        {/* Token válido — entrar */}
         {tokenInfo?.canJoinOrganization && (
-          <Card className="border-0 shadow-sm">
-            <CardContent className="pt-4 pb-4 space-y-4">
-              <div className="text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10">
-                  <Building className="h-6 w-6 text-green-600 dark:text-green-400" />
-                </div>
-                <h3 className="font-semibold">Entrar em Organização</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Você será adicionado como{" "}
-                  <span className="font-medium text-foreground">
-                    {tokenInfo.role === "member"
-                      ? "Membro"
-                      : tokenInfo.role === "admin"
-                        ? "Administrador"
-                        : "Proprietário"}
-                  </span>
-                </p>
-              </div>
-              <Button onClick={handleJoin} disabled={submitting} className="w-full">
+          <Card className="mt-6">
+            <CardContent className="p-5">
+              <h2 className="text-lg font-extrabold tracking-tight text-display">
+                Entrar na organização
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Você será adicionado como{" "}
+                <span className="font-semibold text-foreground">
+                  {tokenInfo.role === "member"
+                    ? "membro"
+                    : tokenInfo.role === "admin"
+                      ? "administrador"
+                      : "proprietário"}
+                </span>
+              </p>
+              <Button onClick={handleJoin} disabled={submitting} size="lg" className="mt-5 w-full">
                 {submitting ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : (
-                  <ArrowRight className="mr-2 h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 )}
-                Entrar na Organização
+                Entrar
               </Button>
             </CardContent>
           </Card>
         )}
 
-        {/* Token Valid - Create */}
+        {/* Token válido — criar */}
         {tokenInfo?.canCreateOrganization && !showCreateForm && (
-          <Card className="border-0 shadow-sm">
-            <CardContent className="pt-4 pb-4 space-y-4">
-              <div className="text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                  <Plus className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="font-semibold">Criar Nova Organização</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Este token permite criar uma organização
-                </p>
-              </div>
-              <Button onClick={() => setShowCreateForm(true)} className="w-full">
-                <Plus className="mr-2 h-4 w-4" />
-                Criar Organização
+          <Card className="mt-6">
+            <CardContent className="p-5">
+              <h2 className="text-lg font-extrabold tracking-tight text-display">
+                Criar organização
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Este token permite criar uma nova organização no Direcciones
+              </p>
+              <Button onClick={() => setShowCreateForm(true)} size="lg" className="mt-5 w-full">
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Criar organização
               </Button>
             </CardContent>
           </Card>
         )}
 
-        {/* Create Form */}
+        {/* Formulário de criação */}
         {tokenInfo?.canCreateOrganization && showCreateForm && (
-          <Card className="border-0 shadow-sm">
-            <CardContent className="pt-4 pb-4 space-y-4">
+          <Card className="mt-6">
+            <CardContent className="space-y-4 p-5">
               <div>
-                <label htmlFor="orgName" className="mb-2 block text-sm font-medium">
-                  Nome da Organização
+                <label htmlFor="orgName" className="mb-2 block text-sm font-semibold">
+                  Nome da organização
                 </label>
                 <input
                   id="orgName"
@@ -278,11 +417,11 @@ export default function WelcomePage() {
                     setOrgSlug(generateSlug(e.target.value));
                   }}
                   placeholder="Minha Congregação"
-                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="h-12 w-full rounded-full border border-border bg-background px-4 text-[15px] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                 />
               </div>
               <div>
-                <label htmlFor="orgSlug" className="mb-2 block text-sm font-medium">
+                <label htmlFor="orgSlug" className="mb-2 block text-sm font-semibold">
                   Slug
                 </label>
                 <input
@@ -291,22 +430,23 @@ export default function WelcomePage() {
                   value={orgSlug}
                   onChange={(e) => setOrgSlug(e.target.value.toLowerCase())}
                   placeholder="minha-congregacao"
-                  className="w-full rounded-xl border border-border bg-background px-4 py-3 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="h-12 w-full rounded-full border border-border bg-background px-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                 />
               </div>
-              <div className="flex gap-2">
+              <div className="flex gap-3 pt-1">
                 <Button
                   variant="outline"
                   onClick={() => setShowCreateForm(false)}
+                  size="lg"
                   className="flex-1"
                 >
                   Voltar
                 </Button>
-                <Button onClick={handleCreate} disabled={submitting} className="flex-1">
+                <Button onClick={handleCreate} disabled={submitting} size="lg" className="flex-1">
                   {submitting ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                   ) : (
-                    <Plus className="mr-2 h-4 w-4" />
+                    <Plus className="h-4 w-4" aria-hidden="true" />
                   )}
                   Criar
                 </Button>
@@ -315,12 +455,12 @@ export default function WelcomePage() {
           </Card>
         )}
 
-        {/* No permission */}
+        {/* Sem permissão */}
         {tokenInfo && !tokenInfo.canJoinOrganization && !tokenInfo.canCreateOrganization && (
-          <Card className="border-0 shadow-sm">
-            <CardContent className="pt-4 pb-4 text-center">
-              <p className="text-sm text-muted-foreground">
-                Este token não permite nenhuma ação. Solicite um novo token.
+          <Card className="mt-6">
+            <CardContent className="p-5">
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Este token não permite nenhuma ação. Solicite um novo token ao administrador.
               </p>
             </CardContent>
           </Card>

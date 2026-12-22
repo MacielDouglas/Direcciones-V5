@@ -36,3 +36,9 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Regras de Commit
+
+- **NÃO fazer commit automático.** Apenas faça `git commit` e `git push` quando o usuário solicitar explicitamente.
+- Ao finalizar uma tarefa, apenas verifique se o código está correto (`bun run verify`) e informe o usuário o que foi feito.
+- O usuário decidirá quando commitar.

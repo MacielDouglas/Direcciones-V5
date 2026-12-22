@@ -1,13 +1,14 @@
+import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { TokenService } from "@/core/domains/token/services/token.service";
+import { auth } from "@/infrastructure/auth";
 import { DrizzleTokenRepository } from "@/infrastructure/database/repositories/token.repository";
-import { auth } from "@/lib/auth";
 
 const tokenService = new TokenService(new DrizzleTokenRepository());
 
 export async function POST(request: Request) {
   try {
-    const session = await auth();
+    const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session?.user) {
       return NextResponse.json({ error: "Não autorizado" }, { status: 401 });

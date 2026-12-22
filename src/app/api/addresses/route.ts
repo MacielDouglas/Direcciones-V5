@@ -1,13 +1,14 @@
+import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { AddressService } from "@/core/domains/address/services/address.service";
+import { auth } from "@/infrastructure/auth";
 import { DrizzleAddressRepository } from "@/infrastructure/database/repositories/address.repository";
-import { auth } from "@/lib/auth";
 
 const addressService = new AddressService(new DrizzleAddressRepository());
 
 export async function GET() {
   try {
-    const session = await auth();
+    const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session?.user) {
       return NextResponse.json({ error: "Não autorizado" }, { status: 401 });

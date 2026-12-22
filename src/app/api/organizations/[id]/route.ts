@@ -1,13 +1,14 @@
+import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { OrganizationService } from "@/core/domains/organization/services/organization.service";
+import { auth } from "@/infrastructure/auth";
 import { DrizzleOrganizationRepository } from "@/infrastructure/database/repositories/organization.repository";
-import { auth } from "@/lib/auth";
 
 const organizationService = new OrganizationService(new DrizzleOrganizationRepository());
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const session = await auth();
+    const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session?.user) {
       return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
@@ -37,7 +38,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const session = await auth();
+    const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session?.user) {
       return NextResponse.json({ error: "Não autorizado" }, { status: 401 });

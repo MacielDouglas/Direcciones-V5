@@ -1,17 +1,21 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
 import * as React from "react";
+import { useAuth } from "@/lib/auth-client";
 
+/**
+ * Pós-login: verifica se o usuário pertence a uma organização.
+ * Sim → home da organização (/[slug]). Não → /welcome.
+ */
 export default function HomePage() {
-  const { status } = useSession();
+  const { status } = useAuth();
   const router = useRouter();
   const [checked, setChecked] = React.useState(false);
 
   React.useEffect(() => {
     if (status === "unauthenticated") {
-      router.push("/login");
+      router.replace("/login");
     }
   }, [status, router]);
 
@@ -24,17 +28,15 @@ export default function HomePage() {
         if (response.ok) {
           const data = await response.json();
           if (data.organization) {
-            // User has an organization, redirect to it
-            router.push(`/${data.organization.slug}`);
+            router.replace(`/${data.organization.slug}`);
           } else {
-            // User has no organization, redirect to welcome
-            router.push("/welcome");
+            router.replace("/welcome");
           }
         } else {
-          router.push("/welcome");
+          router.replace("/welcome");
         }
       } catch {
-        router.push("/welcome");
+        router.replace("/welcome");
       } finally {
         setChecked(true);
       }
@@ -43,10 +45,13 @@ export default function HomePage() {
     checkOrganization();
   }, [status, checked, router]);
 
-  // Show loading while checking
   return (
-    <div className="flex min-h-dvh items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-    </div>
+    <output
+      className="flex min-h-dvh items-center justify-center"
+      aria-label="Verificando organização"
+    >
+      <div className="h-5 w-5 animate-spin rounded-full border-2 border-foreground border-t-transparent" />
+      <span className="sr-only">Verificando sua organização...</span>
+    </output>
   );
 }

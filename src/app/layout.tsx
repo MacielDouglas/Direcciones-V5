@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import { AuthProvider } from "@/ui/components/providers/auth-provider";
+import { Figtree } from "next/font/google";
 import { ThemeProvider } from "@/ui/components/providers/theme-provider";
 import { PWAInstallPrompt } from "@/ui/components/pwa/pwa-install";
 import { ServiceWorkerRegister } from "@/ui/components/pwa/service-worker-register";
 import { ToastProvider } from "@/ui/components/ui/toast";
 import "./globals.css";
 
-const inter = Inter({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-figure",
   display: "swap",
 });
 
@@ -50,23 +49,21 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={inter.variable}>
+    <html lang="pt-BR" suppressHydrationWarning className={figtree.variable}>
       <head>
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
       </head>
-      <body className="min-h-dvh bg-background text-foreground font-sans antialiased overscroll-none">
-        <AuthProvider>
-          <ThemeProvider>
-            <ToastProvider>
-              {children}
-              <PWAInstallPrompt />
-              <ServiceWorkerRegister />
-            </ToastProvider>
-          </ThemeProvider>
-        </AuthProvider>
+      <body className="min-h-dvh bg-background text-foreground font-body antialiased overscroll-none">
+        <ThemeProvider>
+          <ToastProvider>
+            {children}
+            <PWAInstallPrompt />
+            <ServiceWorkerRegister />
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
