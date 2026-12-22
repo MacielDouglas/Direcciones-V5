@@ -110,13 +110,17 @@ export async function POST(request: Request) {
 
     const currentUser = users[0];
 
+    const now = new Date();
     const newPersons = await db
       .insert(person)
       .values({
+        id: crypto.randomUUID(),
         organizationId: newOrg.id,
         userId: session.user.id,
         name: currentUser.name,
         role: "owner",
+        createdAt: now,
+        updatedAt: now,
       })
       .returning();
 
