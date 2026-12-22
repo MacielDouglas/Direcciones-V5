@@ -4,8 +4,17 @@ import { ArrowRight, Loader2, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { authClient, useAuth } from "@/lib/auth-client";
+import { Logo } from "@/ui/components/layout/logo";
 import { Button } from "@/ui/components/ui/button";
 import { Card, CardContent } from "@/ui/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/ui/components/ui/dialog";
 
 interface TokenInfo {
   valid: boolean;
@@ -30,7 +39,9 @@ export default function WelcomePage() {
   const [submitting, setSubmitting] = React.useState(false);
   const [hasOrganization, setHasOrganization] = React.useState<boolean | null>(null);
   const [deleting, setDeleting] = React.useState(false);
+  const [deleteAccountOpen, setDeleteAccountOpen] = React.useState(false);
   const [checked, setChecked] = React.useState(false);
+  const deleteDialogTitleId = React.useId();
 
   React.useEffect(() => {
     if (status === "unauthenticated") {
@@ -79,14 +90,6 @@ export default function WelcomePage() {
   };
 
   const handleDeleteAccount = async () => {
-    if (
-      !window.confirm(
-        "Tem certeza que deseja excluir sua conta e sair completamente da aplicação? Essa ação não pode ser desfeita.",
-      )
-    ) {
-      return;
-    }
-
     setDeleting(true);
     setError("");
 
@@ -249,8 +252,8 @@ export default function WelcomePage() {
       <div className="mx-auto w-full max-w-[380px]">
         {/* Cabeçalho */}
         <header>
-          <span className="text-lg font-extrabold tracking-tight text-display">Direcciones</span>
-          <h1 className="mt-8 text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-display">
+          <Logo className="mb-2 block shrink-0" />
+          <h1 className="mt-4 text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-display">
             Digite seu token de acesso
           </h1>
           <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
@@ -277,6 +280,7 @@ export default function WelcomePage() {
             spellCheck={false}
             aria-describedby="token-help"
             aria-invalid={error ? true : undefined}
+            enterKeyHint="done"
             className="h-14 w-full rounded-full border border-border bg-card px-6 text-center font-mono text-xl font-semibold tracking-[0.3em] shadow-pill placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
             disabled={!!tokenInfo}
           />
@@ -336,7 +340,7 @@ export default function WelcomePage() {
                 sair completamente da aplicação.
               </p>
               <Button
-                onClick={handleDeleteAccount}
+                onClick={() => setDeleteAccountOpen(true)}
                 disabled={deleting}
                 variant="destructive"
                 size="lg"
@@ -417,7 +421,10 @@ export default function WelcomePage() {
                     setOrgSlug(generateSlug(e.target.value));
                   }}
                   placeholder="Minha Congregação"
-                  className="h-12 w-full rounded-full border border-border bg-background px-4 text-[15px] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                  autoComplete="organization-name"
+                  autoCapitalize="words"
+                  enterKeyHint="done"
+                  className="h-12 w-full rounded-full border border-border bg-background px-4 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                 />
               </div>
               <div>
@@ -430,7 +437,12 @@ export default function WelcomePage() {
                   value={orgSlug}
                   onChange={(e) => setOrgSlug(e.target.value.toLowerCase())}
                   placeholder="minha-congregacao"
-                  className="h-12 w-full rounded-full border border-border bg-background px-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="done"
+                  className="h-12 w-full rounded-full border border-border bg-background px-4 font-mono placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                 />
               </div>
               <div className="flex gap-3 pt-1">
@@ -466,6 +478,29 @@ export default function WelcomePage() {
           </Card>
         )}
       </div>
+
+      <Dialog open={deleteAccountOpen} onOpenChange={setDeleteAccountOpen}>
+        <DialogContent className="sm:max-w-[360px]" aria-labelledby={deleteDialogTitleId}>
+          <DialogHeader className="space-y-1">
+            <DialogTitle id={deleteDialogTitleId}>Excluir minha conta</DialogTitle>
+            <DialogDescription>
+              Essa ação encerrará sua sessão e não pode ser desfeita. Tem certeza?
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDeleteAccountOpen(false)}>
+              Cancelar
+            </Button>
+            <Button variant="destructive" onClick={handleDeleteAccount} disabled={deleting}>
+              {deleting ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                "Excluir minha conta"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
