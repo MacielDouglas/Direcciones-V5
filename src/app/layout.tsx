@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import { ThemeProvider } from "@/ui/components/providers/theme-provider";
-import { PWAInstallPrompt } from "@/ui/components/pwa/pwa-install";
 import { ServiceWorkerRegister } from "@/ui/components/pwa/service-worker-register";
 import { ToastProvider } from "@/ui/components/ui/toast";
 import "./globals.css";
@@ -64,7 +63,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider>
           <ToastProvider>
             {children}
-            <PWAInstallPrompt />
             <ServiceWorkerRegister />
           </ToastProvider>
         </ThemeProvider>

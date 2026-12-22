@@ -2,8 +2,17 @@ import { getSessionCookie } from "better-auth/cookies";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-// Única página pública: /login. Os demais prefixos são assets/shell do PWA.
-const PUBLIC_PREFIXES = ["/login", "/offline", "/_next", "/icons", "/manifest.json", "/sw.js"];
+// Páginas públicas: autenticação e documentos legais. Os demais prefixos são assets/shell do PWA.
+const PUBLIC_PREFIXES = [
+  "/login",
+  "/terms",
+  "/privacy",
+  "/offline",
+  "/_next",
+  "/icons",
+  "/manifest.json",
+  "/sw.js",
+];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
