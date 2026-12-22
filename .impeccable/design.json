@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T11:30:00-03:00",
+  "title": "Design System: Direcciones",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Encíslo",
+        "canonical": "oklch(20% 0 0)",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#1a1a1a",
+          "#2a2a2a",
+          "#3a3a3a",
+          "#4a4a4a",
+          "#5a5a5a",
+          "#6a6a6a",
+          "#7a7a7a"
+        ]
+      },
+      "accent": {
+        "role": "accent",
+        "displayName": "Cárie Vermelha",
+        "canonical": "oklch(62% 0.28 18)",
+        "tonalRamp": [
+          "#7a0f22",
+          "#a0162d",
+          "#c81e45",
+          "#ff385c",
+          "#ff6a7f",
+          "#ff909f",
+          "#ffb2bf",
+          "#ffd4df"
+        ]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Papel Manjerona",
+        "canonical": "oklch(97% 0.01 20)",
+        "tonalRamp": [
+          "#dcdbd8",
+          "#e8e8e6",
+          "#f0efee",
+          "#f7f7f6",
+          "#f9f8f7",
+          "#fbfaf9",
+          "#fdfbfa",
+          "#fefefe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cabeçalhos principais de página."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção e cards."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido e descrições."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de campo e botões."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Dados de medida (token de acesso)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 1px 2px rgb(0 0 0 / 0.05), 0 12px 28px -16px rgb(0 0 0 / 0.18)",
+        "purpose": "Cards e superfícies elevadas."
+      },
+      {
+        "name": "shadow-pill",
+        "value": "0 1px 2px rgb(0 0 0 / 0.06), 0 8px 20px -10px rgb(0 0 0 / 0.2)",
+        "purpose": "Pílulas e controles pequenos."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Transições padrão de estado."
+      },
+      {
+        "name": "duration-200",
+        "value": "200ms",
+        "purpose": "Duração padrão de transições de botão."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "480px",
+        "mode": "react-native",
+        "description": "Bottom tab bar, full screen, touch targets 44x44px, stacked layout, no horizontal scroll."
+      },
+      {
+        "name": "desktop",
+        "value": "480px",
+        "mode": "dashboard",
+        "description": "Left sidebar navigation, multi-column grid, page headers with actions, max read line 1280px."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Ação primária. Fundo Encíslo, texto branco, hover opacidade 90.",
+      "html": "<button class=\"ds-btn-primary\">CONTINUAR</button>",
+      "css": ".ds-btn-primary { display: inline-flex; items-center: true; justify-center: true; gap: 0.5rem; whitespace: nowrap; rounded-full: true; text-sm: true; font-semibold: true; transition: all 0.2s; background: #111111; color: #ffffff; padding: 0.6875rem 1.25rem; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:focus-visible { outline: none; ring-2: true; ring-ring: true; ring-offset-2: true; } .ds-btn-primary:active { scale: 0.98; } .ds-btn-primary:disabled { pointer-events: none; opacity: 0.5; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação secundária. Fundo Papel Manjerona, borda sutil, hover mais escuro.",
+      "html": "<button class=\"ds-btn-outline\">CANCELAR</button>",
+      "css": ".ds-btn-outline { display: inline-flex; items-center: true; justify-center: true; gap: 0.5rem; whitespace: nowrap; rounded-full: true; text-sm: true; font-semibold: true; transition: all 0.2s; background: #f7f7f6; color: #111111; border: 1px #e8e8e6; padding: 0.6875rem 1.25rem; } .ds-btn-outline:hover { background: #f0efee; } .ds-btn-outline:focus-visible { outline: none; ring-2: true; ring-ring: true; ring-offset-2: true; } .ds-btn-outline:disabled { pointer-events: none; opacity: 0.5; }"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Ação irreversível. Fundo Cárie Vermelha, texto branco.",
+      "html": "<button class=\"ds-btn-destructive\">EXCLUIR MINHA CONTA</button>",
+      "css": ".ds-btn-destructive { display: inline-flex; items-center: true; justify-center: true; gap: 0.5rem; whitespace: nowrap; rounded-full: true; text-sm: true; font-semibold: true; transition: all 0.2s; background: #dc2626; color: #ffffff; padding: 0.6875rem 1.25rem; } .ds-btn-destructive:hover { background: #b91c1c; } .ds-btn-destructive:focus-visible { outline: none; ring-2: true; ring-ring: true; ring-offset-2: true; } .ds-btn-destructive:disabled { pointer-events: none; opacity: 0.5; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Superfície elevada com borda sutil, raio 12px, sombra soft.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Título</h3><p class=\"ds-card-desc\">Descrição</p></div>",
+      "css": ".ds-card { rounded-xl: true; border: 1px #e8e8e6 / 70; background: #f7f7f6; color: #111111; shadow-card: true; padding: 1.25rem; } .ds-card-title { text-base: true; font-bold: true; leading-tight: true; tracking-tight: true; } .ds-card-desc { text-sm: true; text-muted-foreground: true; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de texto com foco em Cárie Vermelha, raio 12px.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"\">",
+      "css": ".ds-input { rounded-full: true; border: 1px #e8e8e6; background: #f7f7f6; color: #111111; height: 3rem; padding: 0 1rem; } .ds-input:focus { outline: none; ring-2: true; ring-color: #ff385c; ring-offset: 2px; } .ds-input::placeholder { color: #717171; }"
+    },
+    {
+      "name": "Dialog",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "Modal com backdrop blur, largura máxima 420px, rolagem em telas pequenas.",
+      "html": "<div class=\"ds-dialog\"><div class=\"ds-dialog-title\">Título</div><div class=\"ds-dialog-desc\">Descrição</div><button class=\"ds-dialog-close\">Fechar</button></div>",
+      "css": ".ds-dialog { fixed: true; inset-0: true; flex: true; items-center: true; justify-center: true; z-50: true; flex-col: true; gap: 1rem; text-left: true; max-w: 420px; max-h: 88dvh; overflow-y: auto; } .ds-dialog-title { text-lg: true; font-semibold: true; leading-none: true; tracking-tight: true; } .ds-dialog-desc { text-sm: true; text-muted-foreground: true; } .ds-dialog-close { absolute: true; right: 0.5rem; top: 0.5rem; rounded-full: true; padding: 0.375rem; text-foreground/60: true; focus-visible: outline-none; focus-visible: ring-2; focus-visible: ring-ring; focus-visible: ring-offset-2; } .ds-dialog-close:hover { opacity: 1; }"
+    },
+    {
+      "name": "Dialog Close",
+      "kind": "button",
+      "refersTo": "dialog-close",
+      "description": "Botão fechar (X) no canto superior direito do dialog.",
+      "html": "<button class=\"ds-dialog-close\"><svg aria-hidden=\"true\"><path d=\"M18.364 5.636a.5.5 0 1 1-.708.708L13.293 8.5l-4.147 4.146a.5.5 0 0 1-.708.708.5.5 0 0 1 0-.708L7.293 8.5l-4.146 4.147a.5.5 0 0 1-.708-.708L6.585 7.793l-4.147-4.146a.5.5 0 1 1 .708-.708L7.293 7.086l4.146-4.147a.5.5 0 0 1 .708 0 .5.5 0 0 1 0 .708L8 7.793l4.147 4.146a.5.5 0 0 1 0 .708\"></path></svg></button>",
+      "css": ".ds-dialog-close { absolute: true; right: 0.5rem; top: 0.5rem; rounded-full: true; padding: 0.375rem; color: text-foreground/60; focus-visible: outline-none; focus-visible: ring-2; focus-visible: ring-ring; focus-visible: ring-offset-2; } .ds-dialog-close:hover { opacity: 1; } .ds-dialog-close:focus-visible { outline: none; ring-2: true; ring-ring: true; ring-offset-2: true; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Cartório do Território",
+    "overview": "O visual do Direcciones trata cada endereço como um cartão de território: um registro direto, confiável e respeitoso, sem ornamentação desnecessária. A paleta é quase monocromática, com um único acento de alerta (Cárie Vermelha) que chama atenção só quando necessário. O fundo Papel Manjerona traz calor sem distrair, e o Encíslo dá autoridade silenciosa aos elementos estruturais.\n\nA filosofia visual é de cartório moderno: simples, alegre, amigável, fácil de usar. Nada grita; tudo comunica. A tipografia Figtree sustenta a leitura rápida em dispositivo móvel, com cabeçalhos fortes e corpo confortável. Borda suave, preenchimento generoso e estados de foco visíveis garantem que qualquer membro da congregação consiga navegar sem hesitação.",
+    "keyCharacteristics": [
+      "Quase monocromático, um acento de alerta (Cárie Vermelha) usado com parcimônia",
+      "Figtree como única família tipográfica, display e corpo",
+      "Bordas arredondadas generosas (raio base 12px)",
+      "Sombras suaves e deslocadas, nunca halos de cor zero-offset",
+      "Estados de foco com anel de 2px em Cárie Vermelha",
+      "Fundo Papel Manjerona para descanso visual"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Cárie Vermelha aparece apenas em estados que exigem atenção (foco, destrutivo, seleção de texto). Nunca em decoração.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Use Figtree para todo o texto; mono só para dados de medida (token de acesso).",
+      "Mantenha tracking entre -0.02 e -0.03em para display e headline; nunca abaixo de -0.04em.",
+      "Use Cárie Vermelha apenas onde a atenção é necessária (foco, destrutivo, seleção).",
+      "Use shadow-card ou shadow-pill para elevação; nunca ambas empilhadas.",
+      "Use rounded-full para botões e inputs; rounded-xl (12px) para cards.",
+      "Mantenha foco visível com anel 2px em todos os elementos interativos."
+    ],
+    "donts": [
+      "Não use gradiente de texto; use peso ou tamanho para hierarquia.",
+      "Não use glass/blur como decoração pura; só com efeito específico (backdrop do dialog).",
+      "Não use uma bar lateral ou pseudo-elemento de um lado só em rounded box; use borda completa, tint ou ícone/rótulo líder.",
+      "Não use shadow com offset zero e cor dura fora de mundo neobrutalista.",
+      "Não aninhe cards dentro de cards.",
+      "Não invente cores fora do frontmatter; use os tokens declarados."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "eb9513a819ffc2bacfc7d16c3d1fba7c4b2aaee752cf9ee0851b23e508e6f52c"
+  }
+}
