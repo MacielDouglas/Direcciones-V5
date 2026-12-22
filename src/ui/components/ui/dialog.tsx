@@ -108,7 +108,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
         aria-modal="true"
         className={cn(
           DIALOG_DEFAULT,
-          "flex flex-col gap-4 text-left sm:max-w-[420px] max-h-[88dvh] overflow-y-auto overscroll-contain",
+          "flex flex-col gap-6 text-left sm:max-w-[420px] max-h-[88dvh] overflow-y-auto overscroll-contain p-6",
           className,
         )}
         onClick={(e) => {
@@ -167,7 +167,7 @@ const DialogHeader = React.forwardRef<HTMLDivElement, DialogHeaderProps>(
     return (
       <div
         ref={ref}
-        className={cn("flex flex-col space-y-1.5 text-center sm:text-left", className)}
+        className={cn("flex flex-col space-y-2 text-center sm:text-left mb-8", className)}
         {...props}
       />
     );
@@ -182,7 +182,10 @@ const DialogFooter = React.forwardRef<HTMLDivElement, DialogFooterProps>(
     return (
       <div
         ref={ref}
-        className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)}
+        className={cn(
+          "flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:space-x-3 mt-8",
+          className,
+        )}
         {...props}
       />
     );
@@ -197,7 +200,7 @@ const DialogTitle = React.forwardRef<HTMLHeadingElement, DialogTitleProps>(
     return (
       <h2
         ref={ref}
-        className={cn("text-lg font-semibold leading-none tracking-tight", className)}
+        className={cn("text-xl font-bold leading-none tracking-tight", className)}
         {...props}
       />
     );
@@ -209,7 +212,13 @@ type DialogDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
 
 const DialogDescription = React.forwardRef<HTMLParagraphElement, DialogDescriptionProps>(
   ({ className, ...props }, ref) => {
-    return <p ref={ref} className={cn("text-sm text-muted-foreground", className)} {...props} />;
+    return (
+      <p
+        ref={ref}
+        className={cn("text-base text-foreground/90 leading-relaxed", className)}
+        {...props}
+      />
+    );
   },
 );
 DialogDescription.displayName = "DialogDescription";

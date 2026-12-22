@@ -481,17 +481,28 @@ export default function WelcomePage() {
 
       <Dialog open={deleteAccountOpen} onOpenChange={setDeleteAccountOpen}>
         <DialogContent className="sm:max-w-[360px]" aria-labelledby={deleteDialogTitleId}>
-          <DialogHeader className="space-y-1">
+          <DialogHeader className="space-y-2">
             <DialogTitle id={deleteDialogTitleId}>Excluir minha conta</DialogTitle>
             <DialogDescription>
               Essa ação encerrará sua sessão e não pode ser desfeita. Tem certeza?
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteAccountOpen(false)}>
+          <DialogFooter className="pt-6">
+            <Button
+              variant="outline"
+              onClick={() => setDeleteAccountOpen(false)}
+              size="lg"
+              className="w-full sm:w-auto"
+            >
               Cancelar
             </Button>
-            <Button variant="destructive" onClick={handleDeleteAccount} disabled={deleting}>
+            <Button
+              variant="destructive"
+              onClick={handleDeleteAccount}
+              disabled={deleting}
+              size="lg"
+              className="w-full sm:w-auto"
+            >
               {deleting ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
