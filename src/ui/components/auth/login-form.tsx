@@ -23,13 +23,13 @@ export function LoginForm({
   className,
 }: LoginFormProps) {
   return (
-    <div className={cn("flex min-h-dvh flex-col px-6", className)}>
-      <header className="pt-8 flex items-center justify-between">
+    <div className={cn("flex min-h-dvh flex-col px-6 sm:px-4", className)}>
+      <header className="pt-6 sm:pt-8 flex items-center justify-between">
         <Logo className="shrink-0" />
         <ThemeToggle />
       </header>
 
-      <main className="flex flex-1 flex-col justify-center py-12">
+      <main className="flex flex-1 flex-col justify-center py-6 sm:py-12">
         <div className="mx-auto w-full max-w-[380px]">
           <h1 className="text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-display">
             {title}
@@ -46,11 +46,11 @@ export function LoginForm({
             </p>
           )}
 
-          <div className="mt-8">
+          <div className="mt-8 sm:mt-10">
             <GoogleAuthButton onClick={onGoogleLogin} isLoading={isLoading} />
           </div>
 
-          <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-8 sm:mt-10 text-xs leading-relaxed text-muted-foreground">
             Ao continuar, você concorda com nossos{" "}
             <a
               href="/terms"

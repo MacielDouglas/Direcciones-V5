@@ -248,7 +248,7 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col px-6 py-12">
+    <div className="flex min-h-dvh flex-col px-4 sm:px-6 py-6 sm:py-12">
       <div className="mx-auto w-full max-w-[380px]">
         {/* Cabeçalho */}
         <header>
