@@ -145,6 +145,12 @@
   .text-display {
     font-family: var(--font-figure), ui-sans-serif, system-ui, sans-serif;
   }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-pill {
+    box-shadow: var(--shadow-pill);
+  }
 }
 
 /* Mobile-first optimizations */
