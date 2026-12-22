@@ -9,32 +9,29 @@ interface LoginFormProps {
   onGoogleLogin: () => Promise<void>;
   isLoading?: boolean;
   error?: string;
-  title?: string;
-  description?: string;
   className?: string;
 }
 
-export function LoginForm({
-  onGoogleLogin,
-  isLoading = false,
-  error,
-  title = "Bem-vindo de volta",
-  description = "Entre para gerenciar seus endereços e tarjetas",
-  className,
-}: LoginFormProps) {
+export function LoginForm({ onGoogleLogin, isLoading = false, error, className }: LoginFormProps) {
   return (
     <div className={cn("flex min-h-dvh flex-col px-6 sm:px-4", className)}>
-      <header className="pt-6 sm:pt-8 flex items-center justify-between">
-        <Logo className="shrink-0" />
+      <header className="flex justify-end pt-6 sm:pt-8">
         <ThemeToggle />
       </header>
 
       <main className="flex flex-1 flex-col justify-center py-6 sm:py-12">
         <div className="mx-auto w-full max-w-[380px]">
-          <h1 className="text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-display">
-            {title}
+          <div aria-hidden="true" className="mb-6">
+            <Logo size={112} />
+          </div>
+
+          <h1 className="text-[34px] font-extrabold leading-[1.1] tracking-[-0.03em] text-display">
+            Direcciones
           </h1>
-          <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{description}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+            Aplicativo para gerenciar endereços e cartões da sua congregação — e um local para
+            administrar reuniões.
+          </p>
 
           {error && (
             <p
