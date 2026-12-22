@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { TokenService } from "@/core/domains/token/services/token.service";
 import { db } from "@/infrastructure/database";
 import { DrizzleTokenRepository } from "@/infrastructure/database/repositories/token.repository";
-import { person } from "@/infrastructure/database/schema";
+import { inviteToken, person } from "@/infrastructure/database/schema";
 import { requireSuperUser } from "@/lib/admin-guard";
 
 const tokenService = new TokenService(new DrizzleTokenRepository());
@@ -41,5 +41,36 @@ export async function POST() {
   } catch (error) {
     console.error("Erro ao criar token:", error);
     return NextResponse.json({ error: "Erro ao criar token" }, { status: 500 });
+  }
+}
+
+/**
+ * Exclui um token (usado ou não).
+ */
+export async function DELETE(request: Request) {
+  const guard = await requireSuperUser();
+  if (!guard.ok) return guard.response;
+
+  try {
+    const url = new URL(request.url);
+    const id = url.searchParams.get("id");
+
+    if (!id) {
+      return NextResponse.json({ error: "ID do token é obrigatório" }, { status: 400 });
+    }
+
+    const deleted = await db
+      .delete(inviteToken)
+      .where(eq(inviteToken.id, id))
+      .returning({ id: inviteToken.id });
+
+    if (deleted.length === 0) {
+      return NextResponse.json({ error: "Token não encontrado" }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Erro ao excluir token:", error);
+    return NextResponse.json({ error: "Erro ao excluir token" }, { status: 500 });
   }
 }

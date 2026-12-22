@@ -138,11 +138,13 @@ export function TokensTab() {
   async function handleDelete() {
     if (!deleteTarget) return;
     try {
-      // Não há API de delete de token ainda, apenas marca como inválido ou remove
-      // Por enquanto, apenas recarrega
-      show("Funcionalidade de exclusão não implementada", "info");
+      const res = await fetch(`/api/admin/tokens?id=${deleteTarget.id}`, { method: "DELETE" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Erro ao excluir token");
+      show("Token excluído", "success");
+      await load();
     } catch (err) {
-      show(err instanceof Error ? err.message : "Erro ao excluir", "error");
+      show(err instanceof Error ? err.message : "Erro ao excluir token", "error");
     } finally {
       setDeleteTarget(null);
     }
