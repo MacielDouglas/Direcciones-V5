@@ -52,4 +52,8 @@ export class Organization extends Entity<OrganizationProps> {
   public updateLogo(logo: string | null): void {
     this.props.logo = logo;
   }
+
+  public get id(): string {
+    return this.props.id as string;
+  }
 }

@@ -1,10 +1,31 @@
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { AddressService } from "@/core/domains/address/services/address.service";
+import { OrganizationService } from "@/core/domains/organization/services/organization.service";
 import { auth } from "@/infrastructure/auth";
 import { DrizzleAddressRepository } from "@/infrastructure/database/repositories/address.repository";
+import { DrizzleOrganizationRepository } from "@/infrastructure/database/repositories/organization.repository";
 
 const addressService = new AddressService(new DrizzleAddressRepository());
+const organizationService = new OrganizationService(new DrizzleOrganizationRepository());
+
+async function getCurrentUserOrganization(userId: string, email: string | undefined) {
+  let org = await organizationService.getCurrentOrganization(userId);
+
+  if (!org && email) {
+    const { db } = await import("@/infrastructure/database/client");
+    const { user } = await import("@/infrastructure/database/schema");
+    const { eq } = await import("drizzle-orm");
+
+    const foundUsers = await db.select().from(user).where(eq(user.email, email)).limit(1);
+
+    if (foundUsers.length > 0) {
+      org = await organizationService.getCurrentOrganization(foundUsers[0].id);
+    }
+  }
+
+  return org;
+}
 
 export async function GET() {
   try {
@@ -14,9 +35,17 @@ export async function GET() {
       return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
     }
 
-    const addresses = await addressService.getTotalAddressCount();
+    const userEmail = session.user.email;
+    const org = await getCurrentUserOrganization(session.user.id, userEmail);
 
-    return NextResponse.json({ count: addresses });
+    if (!org) {
+      return NextResponse.json({ count: 0 });
+    }
+
+    const orgId = org.id;
+    const count = await addressService.getAddressCount(orgId);
+
+    return NextResponse.json({ count });
   } catch (error) {
     console.error("Erro ao buscar contagem de endereços:", error);
     return NextResponse.json({ error: "Erro ao buscar dados" }, { status: 500 });
