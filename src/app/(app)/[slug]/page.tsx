@@ -7,7 +7,7 @@ import * as React from "react";
 import { authClient, useAuth } from "@/lib/auth-client";
 import { MobileHeader } from "@/ui/components/layout/mobile-header";
 import { MobileTabBar, type TabItem } from "@/ui/components/layout/mobile-tab-bar";
-import { Avatar } from "@/ui/components/ui/avatar";
+import { UserMenu } from "@/ui/components/layout/user-menu";
 import { ThemeToggle } from "@/ui/components/ui/theme-toggle";
 
 interface Organization {
@@ -152,12 +152,7 @@ function OrgContent() {
         right={
           <div className="flex items-center gap-1.5">
             <ThemeToggle />
-            <Avatar
-              src={session?.user?.image}
-              alt={`Foto de ${session?.user?.name ?? "usuário"}`}
-              fallback={session?.user?.name?.[0] ?? "?"}
-              className="h-8 w-8"
-            />
+            <UserMenu slug={slug} />
           </div>
         }
       />

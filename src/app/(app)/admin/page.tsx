@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { OrganizationsTab } from "@/ui/components/admin/organizations-tab";
 import { TokensTab } from "@/ui/components/admin/tokens-tab";
 import { UsersTab } from "@/ui/components/admin/users-tab";
+import { UserMenu } from "@/ui/components/layout/user-menu";
 import { Skeleton } from "@/ui/components/ui/skeleton";
 import { ThemeToggle } from "@/ui/components/ui/theme-toggle";
 
@@ -114,7 +115,10 @@ export default function AdminPage() {
               Visão geral de organizações, usuários e tokens.
             </p>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <UserMenu />
+          </div>
         </header>
 
         {error && (
