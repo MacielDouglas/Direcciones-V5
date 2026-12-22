@@ -60,7 +60,7 @@ export function UserMenu({ className, slug }: UserMenuProps) {
           fallback={session?.user?.name?.[0] ?? "?"}
         />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56 min-w-[14rem]" sideOffset={8}>
+      <DropdownMenuContent className="w-56 min-w-[14rem]">
         <DropdownMenuLabel className="font-semibold">{session.user.name}</DropdownMenuLabel>
         <DropdownMenuSeparator />
 
