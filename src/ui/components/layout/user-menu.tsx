@@ -8,6 +8,7 @@ import { Avatar } from "@/ui/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -23,7 +24,7 @@ export function UserMenu({ className, slug }: UserMenuProps) {
   const { session, status } = useAuth();
   const router = useRouter();
 
-  const isSuperUser = (session?.user as any)?.isSuperUser ?? false;
+  const isSuperUser = (session?.user as { isSuperUser?: boolean })?.isSuperUser ?? false;
 
   const handleSignOut = async () => {
     await authClient.signOut({
@@ -61,7 +62,9 @@ export function UserMenu({ className, slug }: UserMenuProps) {
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56 min-w-[14rem]">
-        <DropdownMenuLabel className="font-semibold">{session.user.name}</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="font-semibold">{session.user.name}</DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
 
         {isSuperUser && (

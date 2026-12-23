@@ -25,8 +25,8 @@ export const DropdownMenuContent = ({
   ...props
 }: React.ComponentPropsWithoutRef<"div">) => (
   <Menu.Portal>
-    <Menu.Popup {...props}>
-      <Menu.Positioner>
+    <Menu.Positioner>
+      <Menu.Popup {...props}>
         <Menu.Viewport>
           <Menu.List
             className={cn(
@@ -36,8 +36,8 @@ export const DropdownMenuContent = ({
             {children}
           </Menu.List>
         </Menu.Viewport>
-      </Menu.Positioner>
-    </Menu.Popup>
+      </Menu.Popup>
+    </Menu.Positioner>
   </Menu.Portal>
 );
 
@@ -62,57 +62,70 @@ DropdownMenuItem.displayName = "DropdownMenuItem";
 export const DropdownMenuCheckboxItem = React.forwardRef<
   React.ElementRef<typeof Menu.CheckboxItem>,
   React.ComponentPropsWithoutRef<typeof Menu.CheckboxItem>
->(({ className, children, checked, ...props }, ref) => (
-  <Menu.CheckboxItem
-    ref={ref}
-    className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className,
-    )}
-    checked={checked}
-  >
-    <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-      <Menu.CheckboxItemIndicator>
-        <Check className="h-4 w-4" aria-hidden="true" />
-      </Menu.CheckboxItemIndicator>
-    </span>
-    {children}
-  </Menu.CheckboxItem>
-));
+>(({ className, children, checked, ...props }, ref) => {
+  void ref;
+  return (
+    <Menu.CheckboxItem
+      ref={ref}
+      className={cn(
+        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className,
+      )}
+      checked={checked}
+      {...props}
+    >
+      <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+        <Menu.CheckboxItemIndicator>
+          <Check className="h-4 w-4" aria-hidden="true" />
+        </Menu.CheckboxItemIndicator>
+      </span>
+      {children}
+    </Menu.CheckboxItem>
+  );
+});
 DropdownMenuCheckboxItem.displayName = "DropdownMenuCheckboxItem";
 
 export const DropdownMenuRadioItem = React.forwardRef<
   React.ElementRef<typeof Menu.RadioItem>,
   React.ComponentPropsWithoutRef<typeof Menu.RadioItem>
->(({ className, children, value, ...props }, _ref) => (
-  <Menu.RadioItem
-    value={value}
-    className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className,
-    )}
-  >
-    <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-      <Menu.RadioItemIndicator>
-        <Circle className="h-2 w-2 fill-current" aria-hidden="true" />
-      </Menu.RadioItemIndicator>
-    </span>
-    {children}
-  </Menu.RadioItem>
-));
+>(({ className, children, value, ...props }, ref) => {
+  void ref;
+  return (
+    <Menu.RadioItem
+      ref={ref}
+      value={value}
+      className={cn(
+        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className,
+      )}
+      {...props}
+    >
+      <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+        <Menu.RadioItemIndicator>
+          <Circle className="h-2 w-2 fill-current" aria-hidden="true" />
+        </Menu.RadioItemIndicator>
+      </span>
+      {children}
+    </Menu.RadioItem>
+  );
+});
 DropdownMenuRadioItem.displayName = "DropdownMenuRadioItem";
 
 export const DropdownMenuLabel = React.forwardRef<
   React.ElementRef<typeof Menu.GroupLabel>,
   React.ComponentPropsWithoutRef<typeof Menu.GroupLabel> & { inset?: boolean }
->(({ className, inset, children, ...props }, ref) => (
-  <Menu.GroupLabel
-    ref={ref}
-    className={cn("px-2 py-1.5 text-sm font-semibold", inset && "pl-8", className)}
-  >
-    {children}
-  </Menu.GroupLabel>
-));
+>(({ className, inset, children, ...props }, ref) => {
+  void ref;
+  return (
+    <Menu.GroupLabel
+      ref={ref}
+      className={cn("px-2 py-1.5 text-sm font-semibold", inset && "pl-8", className)}
+      {...props}
+    >
+      {children}
+    </Menu.GroupLabel>
+  );
+});
 DropdownMenuLabel.displayName = "DropdownMenuLabel";
 
 export const DropdownMenuSeparator = React.forwardRef<
