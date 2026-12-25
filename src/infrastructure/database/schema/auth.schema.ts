@@ -47,6 +47,9 @@ export const account = pgTable(
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
+    account_id: text("account_id"),
+    expires_at: timestamp("expires_at", { withTimezone: true }),
+    session_state: text("session_state"),
   },
   (table) => ({
     userIdx: index("account_user_id_idx").on(table.userId),

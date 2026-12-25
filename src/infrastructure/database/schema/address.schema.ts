@@ -29,32 +29,32 @@ export const address = pgTable(
     longitude: doublePrecision("longitude"),
     image: text("image"),
     info: text("info"),
-    businessName: text("businessName"),
+    businessName: text("business_name"),
     active: boolean("active").notNull().default(true),
     confirmed: boolean("confirmed").notNull().default(false),
-    organizationId: uuid("organizationId")
+    organizationId: uuid("organization_id")
       .notNull()
       .references(() => organization.id, { onDelete: "cascade" }),
-    personChanged: boolean("personChanged").notNull().default(false),
-    noVisits: boolean("noVisits").notNull().default(false),
-    createdByPersonId: uuid("createdByPersonId").references(() => person.id, {
+    personChanged: boolean("person_changed").notNull().default(false),
+    noVisits: boolean("no_visits").notNull().default(false),
+    createdByPersonId: uuid("created_by").references(() => person.id, {
       onDelete: "set null",
     }),
-    updatedByPersonId: uuid("updatedByPersonId").references(() => person.id, {
+    updatedByPersonId: uuid("updated_by").references(() => person.id, {
       onDelete: "set null",
     }),
-    cardId: uuid("cardId").references(() => card.id),
-    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updatedAt", { withTimezone: true })
+    cardId: uuid("card_id").references(() => card.id),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
-    pendingDeletion: boolean("pendingDeletion").notNull().default(false),
-    pendingDeletionAt: timestamp("pendingDeletionAt", { withTimezone: true }),
-    pendingDeletionByPersonId: uuid("pendingDeletionByPersonId").references(() => person.id, {
+    pendingDeletion: boolean("pending_deletion").notNull().default(false),
+    pendingDeletionAt: timestamp("pending_deletion_at", { withTimezone: true }),
+    pendingDeletionByPersonId: uuid("pending_deletion_by").references(() => person.id, {
       onDelete: "set null",
     }),
-    pendingDeletionReason: text("pendingDeletionReason"),
+    pendingDeletionReason: text("pending_deletion_reason"),
   },
   (table) => ({
     orgIdx: index("address_organization_id_idx").on(table.organizationId),

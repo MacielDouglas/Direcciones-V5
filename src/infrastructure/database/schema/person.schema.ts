@@ -14,7 +14,7 @@ export const person = pgTable(
   "person",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    organizationId: uuid("organizationId").references(() => organization.id, {
+    organizationId: uuid("organization_id").references(() => organization.id, {
       onDelete: "cascade",
     }),
     userId: uuid("userId")
@@ -22,9 +22,9 @@ export const person = pgTable(
       .unique(),
     name: text("name").notNull(),
     role: text("role"),
-    lastActiveAt: timestamp("lastActiveAt", { withTimezone: true }).notNull().defaultNow(),
-    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updatedAt", { withTimezone: true })
+    lastActiveAt: timestamp("last_active_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),

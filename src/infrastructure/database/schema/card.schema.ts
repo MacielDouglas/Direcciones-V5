@@ -15,27 +15,27 @@ export const card = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     number: integer("number").notNull(),
-    organizationId: uuid("organizationId")
+    organizationId: uuid("organization_id")
       .notNull()
       .references(() => organization.id, { onDelete: "cascade" }),
-    ownerPersonId: uuid("ownerPersonId").references(() => person.id, {
+    ownerPersonId: uuid("owner_person_id").references(() => person.id, {
       onDelete: "cascade",
     }),
-    createdByPersonId: uuid("createdByPersonId").references(() => person.id, {
+    createdByPersonId: uuid("created_by_person_id").references(() => person.id, {
       onDelete: "set null",
     }),
-    updatedByPersonId: uuid("updatedByPersonId").references(() => person.id, {
+    updatedByPersonId: uuid("updated_by_person_id").references(() => person.id, {
       onDelete: "set null",
     }),
-    assignedPersonId: uuid("assignedPersonId").references(() => person.id, {
+    assignedPersonId: uuid("assigned_to").references(() => person.id, {
       onDelete: "set null",
     }),
-    assignedAt: timestamp("assignedAt", { withTimezone: true }),
-    assignedByPersonId: uuid("assignedByPersonId").references(() => person.id, {
+    assignedAt: timestamp("assigned_at", { withTimezone: true }),
+    assignedByPersonId: uuid("assigned_by_person_id").references(() => person.id, {
       onDelete: "set null",
     }),
-    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updatedAt", { withTimezone: true })
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
@@ -55,20 +55,20 @@ export const cardEvent = pgTable(
   "card_event",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    cardId: uuid("cardId")
+    cardId: uuid("card_id")
       .notNull()
       .references(() => card.id, { onDelete: "cascade" }),
     action: cardEventActionEnum("action").notNull(),
-    fromPersonId: uuid("fromPersonId").references(() => person.id, {
+    fromPersonId: uuid("from_person_id").references(() => person.id, {
       onDelete: "set null",
     }),
-    toPersonId: uuid("toPersonId").references(() => person.id, {
+    toPersonId: uuid("to_person_id").references(() => person.id, {
       onDelete: "set null",
     }),
-    performedByPersonId: uuid("performedByPersonId").references(() => person.id, {
+    performedByPersonId: uuid("performed_by_person_id").references(() => person.id, {
       onDelete: "set null",
     }),
-    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => ({
     cardIdx: index("card_event_card_id_idx").on(table.cardId),

@@ -4,14 +4,14 @@ import { organization } from "./organization.schema";
 
 export const meetingConnection = pgTable("meeting_connection", {
   id: uuid("id").primaryKey().defaultRandom(),
-  organizationId: uuid("organizationId")
+  organizationId: uuid("organization_id")
     .notNull()
     .references(() => organization.id, { onDelete: "cascade" })
     .unique(),
-  baseUrl: text("baseUrl").notNull(),
+  baseUrl: text("base_url").notNull(),
   token: text("token").notNull(),
-  createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp("updatedAt", { withTimezone: true })
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
     .notNull()
     .defaultNow()
     .$onUpdate(() => new Date()),

@@ -14,14 +14,10 @@ export const survey = pgTable(
   "survey",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    organizationId: uuid("organizationId")
+    organizationId: uuid("organization_id")
       .notNull()
       .references(() => organization.id),
-    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updatedAt", { withTimezone: true })
-      .notNull()
-      .defaultNow()
-      .$onUpdate(() => new Date()),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => ({
     orgIdx: index("survey_organization_id_idx").on(table.organizationId),
@@ -38,17 +34,13 @@ export const surveyPin = pgTable(
     latitude: doublePrecision("latitude").notNull(),
     longitude: doublePrecision("longitude").notNull(),
     status: pinStatusEnum("status").notNull().default("PENDING"),
-    addressId: uuid("addressId"),
-    suggestedByPersonId: uuid("suggestedByPersonId").references(() => person.id, {
+    createdByPersonId: uuid("createdByPersonId").references(() => person.id, {
       onDelete: "set null",
     }),
     confirmedByPersonId: uuid("confirmedByPersonId").references(() => person.id, {
       onDelete: "set null",
     }),
-    cancelledByPersonId: uuid("cancelledByPersonId").references(() => person.id, {
-      onDelete: "set null",
-    }),
-    createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updatedAt", { withTimezone: true })
       .notNull()
       .defaultNow()
@@ -72,19 +64,14 @@ export const surveyPinRelations = relations(surveyPin, ({ one }) => ({
     fields: [surveyPin.surveyId],
     references: [survey.id],
   }),
-  suggestedByPerson: one(person, {
-    fields: [surveyPin.suggestedByPersonId],
+  createdByPerson: one(person, {
+    fields: [surveyPin.createdByPersonId],
     references: [person.id],
-    relationName: "pinSuggestedBy",
+    relationName: "pinCreatedBy",
   }),
   confirmedByPerson: one(person, {
     fields: [surveyPin.confirmedByPersonId],
     references: [person.id],
     relationName: "pinConfirmedBy",
-  }),
-  cancelledByPerson: one(person, {
-    fields: [surveyPin.cancelledByPersonId],
-    references: [person.id],
-    relationName: "pinCancelledBy",
   }),
 }));
